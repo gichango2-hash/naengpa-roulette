@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>냉파 룰렛 — 5분 한 끼</title>
+<meta name="description" content="냉장고에 있는 재료를 고르고, 오늘의 귀찮음 레벨을 누르고, 룰렛을 돌리면 5분 한 끼가 정해집니다. 로그인 없음, 서버 없음, 설치 없음.">
+<meta name="theme-color" content="#FFF7EC">
+<meta property="og:title" content="냉파 룰렛 — 5분 한 끼">
+<meta property="og:description" content="냉장고 털어 5분 한 끼. 재료 고르고 룰렛 돌리면 오늘 메뉴가 정해집니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FFF7EC; --cream-2:#FFF1DC; --paper:#FFFFFF;
+  --ink:#2B2520; --ink-2:#6B5E52; --ink-3:#9A8B7B;
+  --line:#EFDFC9; --line-2:#E6D2B8;
+  --tomato:#E5452B; --tomato-d:#B5311C; --tomato-s:#FDE7E1;
+  --orange:#F58A2E; --butter:#FFD24A; --butter-d:#D9A61E; --butter-s:#FFF3D0;
+  --sage:#2F8B64; --sage-s:#E6F3EC; --sage-d:#1F6B4B;
+  --radius:22px;
+  --shadow:0 2px 0 rgba(43,37,32,.05), 0 14px 34px -22px rgba(43,37,32,.35);
+  --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);background-image:radial-gradient(rgba(229,69,43,.055) 1.3px, transparent 1.4px);background-size:24px 24px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,h4,p{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid rgba(229,69,43,.5);outline-offset:2px}
+
+/* ── hero ── */
+.hero{padding:22px 18px 4px}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;padding:24px 26px 22px;border-radius:30px;background:linear-gradient(135deg,#FFF9EF 0%,#FFF0D8 55%,#FFE5C6 100%);border:2px solid #F4DFC3;overflow:hidden;box-shadow:var(--shadow)}
+.hero-inner::after{content:"";position:absolute;right:-50px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 42% 42%,rgba(255,210,74,.6),rgba(255,210,74,0) 70%);pointer-events:none}
+.brand-row{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo-badge{width:62px;height:62px;border-radius:20px;background:var(--tomato);display:grid;place-items:center;font-size:34px;transform:rotate(-5deg);box-shadow:0 5px 0 var(--tomato-d);flex:0 0 auto}
+.eyebrow{display:inline-block;margin:0;font-size:11.5px;font-weight:900;letter-spacing:.04em;color:var(--tomato-d);background:#fff;border:1.5px solid #F3C9BE;border-radius:999px;padding:2px 10px}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.15;margin:4px 0 0;font-weight:900;letter-spacing:-.025em}
+h1 span{font-size:.55em;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap}
+.lede{margin:14px 0 12px;font-size:clamp(15px,2.2vw,18px);color:#4A3F36;font-weight:700;position:relative;z-index:1}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;position:relative;z-index:1}
+.hero-facts li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.hero-facts li::before{content:"✓ ";color:var(--sage);font-weight:900}
+
+/* ── layout ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+.layout{display:grid;gap:16px;margin-top:14px}
+@media(min-width:980px){.layout{grid-template-columns:1.08fr .92fr;align-items:start}}
+.col-controls,.col-play{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);padding:20px 20px 22px;box-shadow:var(--shadow)}
+.step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--tomato);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px;flex:0 0 auto;box-shadow:0 3px 0 var(--tomato-d)}
+.step h2{font-size:19px;margin:0;font-weight:900;letter-spacing:-.01em;flex:1 1 auto}
+.help{margin:4px 0 12px;color:var(--ink-2);font-size:13.5px;font-weight:600}
+.tiny{margin:10px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5;font-weight:600}
+
+/* ── chips ── */
+.ing-group{margin-top:10px}
+.ing-group h3{font-size:12.5px;color:var(--ink-2);margin:0 0 6px;font-weight:800;letter-spacing:.02em}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:#FFFDF8;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;line-height:1.2}
+.chip:hover{border-color:var(--tomato)}
+.chip:active{transform:scale(.96)}
+.chip .e{font-size:16px;line-height:1}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.chip.custom{background:var(--butter-s);border-color:var(--butter-d);color:#5E4300}
+.chip.custom.on{background:var(--butter);color:var(--ink);border-color:var(--butter-d)}
+.chip .rm{margin-left:2px;font-weight:900;opacity:.65;padding:0 2px}
+.direct{display:flex;gap:8px;margin-top:14px}
+.direct input{flex:1 1 auto;min-width:0;border:1.5px solid var(--line-2);background:#FFFDF8;border-radius:14px;padding:10px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.direct input::placeholder{color:var(--ink-3)}
+.direct input:focus{outline:none;border-color:var(--tomato);box-shadow:0 0 0 3px rgba(229,69,43,.14)}
+.sel-summary{margin:12px 0 0;font-size:13px;font-weight:800;color:var(--ink-2)}
+.sel-summary b{color:var(--tomato)}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;padding:12px 16px;font-weight:900;font-size:14.5px;cursor:pointer;color:var(--ink);background:#F3EADF;transition:transform .08s,box-shadow .08s,filter .15s;line-height:1.2}
+.btn:active{transform:translateY(2px)}
+.btn-sm{padding:8px 13px;font-size:13.5px;border-radius:999px}
+.btn-butter{background:var(--butter);box-shadow:0 4px 0 var(--butter-d);color:#3B2B00}
+.btn-butter:active{box-shadow:0 2px 0 var(--butter-d)}
+.btn-primary{background:var(--tomato);color:#fff;box-shadow:0 4px 0 var(--tomato-d)}
+.btn-primary:active{box-shadow:0 2px 0 var(--tomato-d)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 4px 0 #000}
+.btn-ink:active{box-shadow:0 2px 0 #000}
+.btn-ghost{background:#fff;border:1.5px solid var(--line-2);box-shadow:0 4px 0 #EFE2CF}
+.btn:disabled{filter:grayscale(.4);opacity:.65;cursor:default}
+
+/* ── levels ── */
+.levels{display:grid;gap:8px;margin-top:10px}
+@media(min-width:600px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.level-card{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:#FFFDF8;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.level-card input{position:absolute;opacity:0;pointer-events:none}
+.level-card.on{border-color:var(--tomato);background:var(--tomato-s);box-shadow:0 0 0 3px rgba(229,69,43,.1)}
+.lv-top{display:flex;align-items:baseline;gap:8px}
+.lv{font-size:12px;font-weight:900;color:var(--tomato);letter-spacing:.02em;flex:0 0 auto}
+.level-card strong{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
+.lv-desc{font-size:12px;color:var(--ink-2);line-height:1.35;font-weight:600}
+.level-card.on .lv{background:var(--tomato);color:#fff;border-radius:999px;padding:1px 7px;margin-left:-7px}
+
+/* ── filters ── */
+.opt-tag{font-size:11.5px;font-weight:800;color:var(--sage-d);background:var(--sage-s);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.filter-group{margin-top:14px}
+.filter-group h3{font-size:12.5px;color:var(--ink-2);margin:0 0 7px;font-weight:800}
+.filter-row{display:grid;gap:14px}
+@media(min-width:600px){.filter-row{grid-template-columns:auto 1fr;align-items:start;column-gap:22px}}
+.tool-chip{padding:7px 12px;font-size:13.5px}
+.tool-chip.on{background:var(--sage-d);border-color:var(--sage-d)}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line-2);background:#FFFDF8;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink-2);line-height:1.2}
+.toggle .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-2);background:#fff;display:inline-block;flex:0 0 auto}
+.toggle[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toggle[aria-pressed="true"] .dot{background:var(--butter);border-color:var(--butter)}
+.toggle.small{padding:6px 11px;font-size:12px}
+.segmented{display:inline-flex;background:#F6ECDF;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.segmented button{border:0;background:transparent;padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;line-height:1.2}
+.segmented button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(43,37,32,.15)}
+.segmented button[data-spicy="hot"].on{background:var(--tomato);color:#fff}
+
+/* ── wheel ── */
+.wheel-card{padding-bottom:18px}
+.wheel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.wheel-head h2{font-size:19px;margin:0;font-weight:900;letter-spacing:-.01em}
+.wheel-stage{position:relative;width:min(100%,428px);aspect-ratio:1/1;margin:10px auto 0}
+.wheel-stage canvas{display:block;width:100%;height:100%;border-radius:50%}
+.pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:30px;height:38px;z-index:3;filter:drop-shadow(0 3px 2px rgba(43,37,32,.28));pointer-events:none}
+.pointer::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(50% 100%,0 0,100% 0);border-radius:6px 6px 0 0}
+.pointer::after{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--butter)}
+.spin-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1/1;border-radius:50%;border:0;background:var(--tomato);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 6px 0 var(--tomato-d),0 14px 24px -8px rgba(181,49,28,.5);z-index:2;transition:transform .08s,box-shadow .08s,filter .2s;padding:0}
+.spin-btn:hover{filter:brightness(1.05)}
+.spin-btn:active{transform:translate(-50%,-50%) scale(.96)}
+.spin-btn:disabled{cursor:default;filter:saturate(.75)}
+.spin-ico{font-size:clamp(20px,4.4vw,30px);line-height:1;display:block}
+.spin-label{font-weight:900;font-size:clamp(13px,2.3vw,17px);letter-spacing:-.01em}
+.spin-btn.spinning .spin-ico{animation:wiggle .5s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.pool-status{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--ink-2);text-align:center}
+.pool-status b{color:var(--tomato)}
+.pool-status .note{display:block;color:var(--ink-3);font-weight:600;font-size:12px;margin-top:2px}
+.cand-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.cand{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);background:#FFFDF8;color:var(--ink-2);line-height:1.25}
+.cand i{width:8px;height:8px;border-radius:50%;background:var(--tomato);display:inline-block;flex:0 0 auto}
+.cand.t-full{border-color:#BFE3D0;background:var(--sage-s);color:var(--sage-d)}
+.cand.t-full i{background:var(--sage)}
+.cand.t-one{border-color:#F4D89B;background:var(--butter-s);color:#7A5600}
+.cand.t-one i{background:var(--orange)}
+.cand.t-similar{border-color:var(--line-2);background:#F8F1E7;color:var(--ink-2)}
+.cand.t-similar i{background:var(--ink-3)}
+.cand small{font-weight:800;opacity:.82}
+body.spinning .col-controls{opacity:.55;pointer-events:none;transition:opacity .2s}
+
+/* ── savings ── */
+.savings{padding:18px 20px 16px}
+.savings h2{font-size:15px;margin:0;color:var(--ink-2);font-weight:800}
+.savings-total{margin:2px 0 0;font-size:38px;font-weight:900;letter-spacing:-.03em;color:var(--tomato);line-height:1.15}
+.savings-total small{font-size:17px;margin-left:3px;font-weight:900;color:var(--ink)}
+.saved-meta{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.link-btn{background:none;border:0;padding:6px 0 0;font-size:12px;color:var(--ink-3);text-decoration:underline;cursor:pointer;font-weight:700}
+
+/* ── result ── */
+.result{margin-top:16px;padding:0;overflow:hidden;border-color:#F4D9BF;scroll-margin-top:14px}
+.result[hidden]{display:none}
+.result-inner{display:grid;position:relative}
+@media(min-width:840px){
+  .result-inner{grid-template-columns:1fr 1fr}
+  .r-left{padding:24px 24px 24px 26px}
+  .r-right{padding:24px 26px 24px 24px;border-left:2px dashed var(--line-2);background:linear-gradient(180deg,#FFFCF7,#FFF8EE)}
+}
+.r-left{padding:20px 20px 6px;position:relative}
+.r-right{padding:6px 20px 20px}
+.r-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.stamp{display:inline-block;background:var(--tomato);color:#fff;font-weight:900;font-size:12px;letter-spacing:.06em;padding:4px 11px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 2px 0 var(--tomato-d)}
+.r-level{font-size:12px;font-weight:800;color:var(--ink-2);background:var(--cream-2);border:1.5px solid var(--line);padding:3px 9px;border-radius:999px}
+.r-title-row{display:flex;align-items:center;gap:14px;margin-top:6px}
+.r-emoji{width:76px;height:76px;border-radius:24px;background:var(--butter-s);border:2px solid #F2D79C;display:grid;place-items:center;font-size:42px;flex:0 0 auto;transform:rotate(-3deg)}
+#r-name{font-size:clamp(26px,4.4vw,36px);margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.r-blurb{margin:3px 0 0;color:var(--ink-2);font-weight:700;font-size:14.5px}
+.r-match{margin:12px 0 0;font-size:13.5px;font-weight:700;padding:9px 12px;border-radius:12px;background:var(--sage-s);color:var(--sage-d);border:1.5px solid #CBE8D8;line-height:1.5}
+.r-match.one{background:var(--butter-s);color:#7A5600;border-color:#F4D89B}
+.r-match.similar{background:#F6EFE6;color:var(--ink-2);border-color:var(--line)}
+.r-match .mini{font-size:12px;font-weight:600;opacity:.85}
+.r-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;background:#FFFDF8;border:1.5px solid var(--line-2);border-radius:999px;padding:5px 10px;color:var(--ink)}
+.saved-flash{margin-top:14px;background:var(--butter);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;box-shadow:0 3px 0 var(--butter-d)}
+.saved-label{display:block;font-size:12px;font-weight:900;color:#5E4300;letter-spacing:.02em}
+.saved-amt{font-size:28px;font-weight:900;color:#2B2520;letter-spacing:-.02em;line-height:1.15}
+.saved-calc{margin:2px 0 0;font-size:11.5px;font-weight:700;color:#6B5210;flex:1 1 100%}
+.result h3{font-size:14px;font-weight:900;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.result h3 small{font-size:11px;color:var(--ink-3);font-weight:700}
+.ing-block{margin-top:8px}
+.ing-block h4{margin:0 0 5px;font-size:11.5px;color:var(--ink-2);font-weight:800}
+.ing-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ing{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;border-radius:10px;padding:5px 9px;border:1.5px solid #CBE8D8;background:var(--sage-s);color:var(--sage-d);line-height:1.3}
+.ing.no{border:1.5px dashed #F0B6AA;background:var(--tomato-s);color:var(--tomato-d)}
+.ing.maybe{border:1.5px dashed var(--line-2);background:#FFFDF8;color:var(--ink-3)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:10px;font-size:14.5px;font-weight:600;line-height:1.55}
+.steps li .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.tip-box{margin-top:16px;background:var(--tomato-s);border:2px solid #F3B9AC;border-radius:16px;padding:12px 14px}
+.tip-label{display:inline-block;font-size:11.5px;font-weight:900;color:var(--tomato-d);letter-spacing:.04em;margin-bottom:3px}
+.tip-box p{margin:0;font-size:14.5px;font-weight:700;line-height:1.55}
+.sub-box{margin-top:10px;background:#FFFDF8;border:1.5px dashed var(--line-2);border-radius:14px;padding:10px 14px}
+.sub-label{font-size:11.5px;font-weight:900;color:var(--ink-2)}
+.sub-box p{margin:2px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.r-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+@media(max-width:420px){.r-actions{grid-template-columns:1fr}}
+.r-actions .btn{padding:12px 10px;font-size:13.5px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti span{position:absolute;top:-14px;left:var(--x);width:9px;height:14px;border-radius:2px;background:var(--c);animation:fall var(--d) cubic-bezier(.2,.6,.4,1) forwards;transform:rotate(var(--r))}
+@keyframes fall{to{transform:translate(var(--dx),280px) rotate(540deg);opacity:0}}
+
+/* ── notes ── */
+.note-card{margin-top:16px}
+.note-card h2{font-size:16px;margin:0 0 8px;font-weight:900}
+.note-card ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2);font-weight:600}
+.note-card li{margin:4px 0}
+.ai-note{background:#FFFCF6}
+.ai-note dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}
+.ai-note dt{font-weight:900;color:var(--ink-2);white-space:nowrap}
+.ai-note dd{margin:0;color:var(--ink);font-weight:600}
+.ai-note dd b{color:var(--tomato-d)}
+.foot-note{margin:16px 0 0;text-align:center;font-size:12px;color:var(--ink-3);font-weight:600}
+
+/* ── toast ── */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .confetti{display:none}
+  .spin-btn.spinning .spin-ico{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="logo-badge" aria-hidden="true">🍳</div>
+      <div>
+        <p class="eyebrow">첫선 출품작 · 생활</p>
+        <h1>냉파 룰렛 <span>— 5분 한 끼</span></h1>
+      </div>
+    </div>
+    <p class="lede">냉장고에 뭐가 있든, 오늘 저녁은 정해집니다.<br>재료 고르고 → 레벨 누르고 → 룰렛 한 판.</p>
+    <ul class="hero-facts">
+      <li>로그인 없음</li><li>서버 없음</li><li>설치 없음</li><li>설거지 최소</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <div class="col-controls">
+
+      <section class="card step" id="step-ingredients" aria-labelledby="h-ing">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h2 id="h-ing">냉장고에 뭐 있어요?</h2>
+          <button id="randomFill" class="btn btn-butter btn-sm" type="button">🎲 오늘 냉장고 랜덤 채우기</button>
+        </div>
+        <p class="help">자주 남는 재료를 눌러 고르세요. 여러 개 고를수록 후보가 정확해져요.</p>
+        <div id="chips"></div>
+        <div class="direct">
+          <label for="customInput" class="sr-only">칩에 없는 재료 직접 입력</label>
+          <input id="customInput" type="text" placeholder="없는 재료 직접 입력 (예: 베이컨, 팽이버섯)" maxlength="20" autocomplete="off" enterkeyhint="done">
+          <button id="addCustom" class="btn btn-ink btn-sm" type="button">추가</button>
+        </div>
+        <div id="customWrap" class="custom-wrap" hidden></div>
+        <p id="selSummary" class="sel-summary" aria-live="polite">고른 재료 없음 — 레벨만으로 추천해요</p>
+        <p class="tiny">물·소금·설탕·식용유·후추·고춧가루·식초는 기본으로 있다고 치고 계산해요. 칩에 없는 재료는 ‘내 재료’로 저장되며 룰렛 계산에는 들어가지 않아요.</p>
+      </section>
+
+      <section class="card step" id="step-level" aria-labelledby="h-level">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h2 id="h-level">오늘 얼마나 귀찮아요?</h2>
+        </div>
+        <div class="levels" role="radiogroup" aria-label="귀찮음 레벨">
+          <label class="level-card" data-level="1">
+            <input type="radio" name="level" value="1">
+            <span class="lv-top"><span class="lv">Lv.1</span><strong>손가락만 까딱</strong></span>
+            <span class="lv-desc">전자레인지·비조리 · 2~3분</span>
+          </label>
+          <label class="level-card" data-level="2">
+            <input type="radio" name="level" value="2">
+            <span class="lv-top"><span class="lv">Lv.2</span><strong>프라이팬 하나</strong></span>
+            <span class="lv-desc">설거지 최소화 · 5~7분</span>
+          </label>
+          <label class="level-card" data-level="3">
+            <input type="radio" name="level" value="3">
+            <span class="lv-top"><span class="lv">Lv.3</span><strong>조금 각 잡고</strong></span>
+            <span class="lv-desc">냄비·볶음 · 10~15분</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card step" id="step-filters" aria-labelledby="h-filter">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h2 id="h-filter">취향 필터</h2>
+          <span class="opt-tag">안 눌러도 됩니다</span>
+        </div>
+        <div class="filter-group">
+          <h3 id="h-tools">쓸 수 있는 조리도구</h3>
+          <div id="toolChips" class="chip-row" role="group" aria-labelledby="h-tools"></div>
+        </div>
+        <div class="filter-group filter-row">
+          <div>
+            <h3>국물</h3>
+            <button id="soupToggle" class="toggle" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span>국물 있는 메뉴만</button>
+          </div>
+          <div>
+            <h3 id="h-spicy">매운맛</h3>
+            <div class="segmented" role="group" aria-labelledby="h-spicy">
+              <button type="button" data-spicy="any" class="on" aria-pressed="true">아무거나</button>
+              <button type="button" data-spicy="mild" aria-pressed="false">안 맵게</button>
+              <button type="button" data-spicy="hot" aria-pressed="false">매콤하게</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col-play">
+      <section class="card wheel-card" id="wheelCard" aria-labelledby="h-wheel">
+        <div class="wheel-head">
+          <h2 id="h-wheel">룰렛 한 판</h2>
+          <button id="soundBtn" class="toggle small" type="button" aria-pressed="false" title="틱 소리와 당첨음을 켜고 끕니다 (기본 무음)">🔇 소리 꺼짐</button>
+        </div>
+        <div class="wheel-stage" id="wheelStage">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" role="img" aria-label="메뉴 룰렛 휠"></canvas>
+          <button id="spinBtn" class="spin-btn" type="button" aria-label="룰렛 돌리기">
+            <span class="spin-ico" aria-hidden="true">🍳</span>
+            <span class="spin-label" id="spinLabel">돌려!</span>
+          </button>
+        </div>
+        <p id="poolStatus" class="pool-status" aria-live="polite"></p>
+        <div id="candList" class="cand-list" aria-label="이번 룰렛 후보"></div>
+      </section>
+
+      <section class="card savings" id="savingsCard" aria-labelledby="h-save">
+        <h2 id="h-save">지금까지 아낀 배달비</h2>
+        <p class="savings-total"><span id="savedTotal">0</span><small>원</small></p>
+        <p id="savedMeta" class="saved-meta">아직 룰렛을 돌리지 않았어요. 첫 판을 돌려보세요.</p>
+        <button id="resetSaved" class="link-btn" type="button" hidden>기록 지우기</button>
+        <p class="tiny">배달 1인 18,000원 기준 − 집 재료 원가 추정치. 기록은 이 브라우저에만 저장돼요.</p>
+      </section>
+    </div>
+  </div>
+
+  <section id="result" class="card result" hidden aria-live="polite" aria-labelledby="r-name"></section>
+
+  <section class="card note-card" aria-labelledby="h-how">
+    <h2 id="h-how">이 앱은 이렇게 굴러가요</h2>
+    <ul>
+      <li>고른 재료가 <b>꼭 필요한 재료에 모두 들어가는 메뉴(100%)</b> → <b>하나만 빠진 메뉴</b> → <b>가장 비슷한 메뉴</b> 순으로 후보를 채워 룰렛에 올립니다. 후보는 최대 8개.</li>
+      <li>조건에 맞는 메뉴가 없어도 레벨이나 필터를 풀어서 <b>빈손으로 돌려보내지 않습니다.</b> 그럴 땐 결과 카드에 이유를 적어 둬요.</li>
+      <li>아낀 배달비 = 18,000원(1인 배달 주문 가정) − 재료 원가 추정치. 누적 기록은 <code>localStorage</code>에만 남고 어디로도 전송하지 않아요.</li>
+      <li>레시피 61종과 재료 원가는 자취·직장인 1인 냉장고 기준으로 정리한 추정치입니다. 알레르기·유통기한은 포장을 확인하세요.</li>
+    </ul>
+  </section>
+
+  <footer class="card ai-note" id="aiNote" aria-labelledby="h-ai">
+    <h2 id="h-ai">AI 활용, 투명하게</h2>
+    <dl>
+      <dt>분야</dt><dd>생활</dd>
+      <dt>사용한 AI</dt><dd>Claude (Anthropic) — 기획·설계, 레시피 DB 정리, 코드, 문구, 테스트 초안</dd>
+      <dt>AI 활용 단계</dt><dd><b>C · 주저자</b> <span style="color:var(--ink-2);font-weight:600">(A 교정·조사 / B 피드백·공동 구성 / C 주저자)</span></dd>
+      <dt>사람의 기여</dt><dd>출품 주제 선정, 방향 설정, 최종 검토·배포 판단</dd>
+    </dl>
+  </footer>
+  <p class="foot-note">냉파 룰렛 — 5분 한 끼 · 로그인 없음 · 서버 없음 · 외부 API 없음 · 이 파일 하나로 동작</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ════════════════════════ 1. 데이터: 재료 & 레시피 ════════════════════════ */
+const LEVELS = {
+  1: {name:'손가락만 까딱', desc:'전자레인지·비조리 · 2~3분'},
+  2: {name:'프라이팬 하나', desc:'설거지 최소화 · 5~7분'},
+  3: {name:'조금 각 잡고', desc:'냄비·볶음 · 10~15분'}
+};
+const TOOLS = [
+  {id:'microwave', name:'전자레인지', emoji:'♨️'},
+  {id:'pan', name:'프라이팬', emoji:'🍳'},
+  {id:'pot', name:'냄비', emoji:'🍲'},
+  {id:'airfryer', name:'에어프라이어', emoji:'🌪️'}
+];
+const CATS = ['밥/면','단백질/통조림','냉장/채소','양념/치즈'];
+const INGREDIENTS = [
+  {id:'rice', name:'즉석밥/찬밥', emoji:'🍚', cat:'밥/면', alias:['밥','찬밥','공기밥','즉석밥','햇반','현미밥']},
+  {id:'ramen', name:'라면', emoji:'🍜', cat:'밥/면', alias:['라면','라면사리','짜파게티','컵라면','너구리','신라면']},
+  {id:'noodle', name:'소면/우동', emoji:'🍝', cat:'밥/면', alias:['소면','우동','국수','면','파스타면','스파게티면','당면']},
+  {id:'bread', name:'식빵', emoji:'🍞', cat:'밥/면', alias:['빵','식빵','토스트','바게트']},
+  {id:'dumpling', name:'냉동만두', emoji:'🥟', cat:'밥/면', alias:['만두','냉동만두','군만두','물만두','비비고','만두피']},
+  {id:'ricecake', name:'떡볶이떡', emoji:'🍡', cat:'밥/면', alias:['떡','떡볶이떡','가래떡','떡국떡','쌀떡']},
+  {id:'flour', name:'부침가루', emoji:'🥣', cat:'밥/면', alias:['부침가루','튀김가루','밀가루','박력분']},
+  {id:'egg', name:'계란', emoji:'🥚', cat:'단백질/통조림', alias:['계란','달걀','에그']},
+  {id:'tuna', name:'참치캔', emoji:'🐟', cat:'단백질/통조림', alias:['참치','참치캔','동원참치']},
+  {id:'ham', name:'스팸/햄', emoji:'🥓', cat:'단백질/통조림', alias:['스팸','햄','슬라이스햄','베이컨','리챔','포크']},
+  {id:'tofu', name:'두부', emoji:'🧊', cat:'단백질/통조림', alias:['두부','순두부','연두부']},
+  {id:'chicken', name:'닭가슴살', emoji:'🍗', cat:'단백질/통조림', alias:['닭가슴살','닭고기','닭다리살','훈제오리']},
+  {id:'sausage', name:'비엔나소시지', emoji:'🌭', cat:'단백질/통조림', alias:['소시지','비엔나','비엔나소시지','후랑크','핫도그']},
+  {id:'fishcake', name:'어묵', emoji:'🍢', cat:'단백질/통조림', alias:['어묵','부산어묵','종이어묵']},
+  {id:'kimchi', name:'김치', emoji:'🥬', cat:'냉장/채소', alias:['김치','배추김치','묵은지','신김치','김칫속']},
+  {id:'greenonion', name:'대파/양파', emoji:'🧅', cat:'냉장/채소', alias:['대파','파','양파','쪽파','실파']},
+  {id:'milk', name:'우유', emoji:'🥛', cat:'냉장/채소', alias:['우유','저지방우유']},
+  {id:'beansprout', name:'콩나물', emoji:'🌱', cat:'냉장/채소', alias:['콩나물','숙주','숙주나물']},
+  {id:'zucchini', name:'애호박/버섯', emoji:'🥒', cat:'냉장/채소', alias:['애호박','호박','버섯','팽이버섯','새송이버섯','느타리버섯','표고버섯']},
+  {id:'potato', name:'감자', emoji:'🥔', cat:'냉장/채소', alias:['감자','알감자','햇감자']},
+  {id:'gim', name:'김', emoji:'🍙', cat:'냉장/채소', alias:['김','파래김','재래김','돌김','조미김']},
+  {id:'cucumber', name:'오이/당근', emoji:'🥕', cat:'냉장/채소', alias:['오이','당근','피클','오이지']},
+  {id:'cheese', name:'치즈', emoji:'🧀', cat:'양념/치즈', alias:['치즈','슬라이스치즈','모짜렐라','체다치즈']},
+  {id:'mayo', name:'마요네즈', emoji:'🥄', cat:'양념/치즈', alias:['마요','마요네즈','마요소스']},
+  {id:'sauce', name:'간장/굴소스', emoji:'🍶', cat:'양념/치즈', alias:['간장','굴소스','액젓','국간장','진간장']},
+  {id:'gochujang', name:'고추장/케첩', emoji:'🌶️', cat:'양념/치즈', alias:['고추장','케첩','토마토케첩','초고추장','태양초']},
+  {id:'butter', name:'버터', emoji:'🧈', cat:'양념/치즈', alias:['버터','식용버터']},
+  {id:'sesame', name:'참기름/깨', emoji:'🫘', cat:'양념/치즈', alias:['참기름','들기름','깨','깨소금','통깨']}
+];
+const ING_MAP = {};
+INGREDIENTS.forEach(i => { ING_MAP[i.id] = i; });
+const ingName = id => (ING_MAP[id] ? ING_MAP[id].name : id);
+
+/* 레시피 61종 — core: 꼭 필요한 재료 / opt: 있으면 좋은 재료 / tools: 쓸 수 있는 조리도구(빈 배열 = 비조리) */
+const RECIPES = [
+  /* ───────── Lv.1 손가락만 까딱 (전자레인지·비조리) ───────── */
+  {id:'egg-soy-rice', name:'계란간장밥', emoji:'🍳', level:1, min:3, tools:['microwave'], core:['rice','egg','sauce'], opt:['sesame','butter','gim'], soup:false, spicy:0, cost:1500, cleanup:'그릇 1개', blurb:'노른자가 소스가 되는 3분',
+    steps:['즉석밥을 그릇에 담고 가운데를 살짝 파요.','계란을 올리고 젓가락으로 노른자에 구멍 3개를 뚫어요.','랩을 씌워 전자레인지에 1분 30초, 섞고 30초 더 돌려요.','간장 1큰술과 참기름 한 방울을 돌려 비벼요.'],
+    tip:'노른자를 터뜨리지 않은 채 40초만 돌리면 반숙 노른자가 소스가 됩니다. 두 번에 나눠 돌려야 그릇 밖으로 안 넘쳐요.',
+    sub:'간장이 없으면 소금 한 꼬집 + 참기름으로. 계란이 2개면 30초 더.'},
+  {id:'tuna-mayo-rice', name:'참치마요덮밥', emoji:'🥫', level:1, min:2, tools:[], core:['rice','tuna','mayo'], opt:['gim','sesame','gochujang','cheese'], soup:false, spicy:0, cost:2500, cleanup:'그릇 1개', blurb:'기름 뺀 참치 + 마요, 반칙인데 맛있음',
+    steps:['참치캔의 기름을 스푼 뒤꿈치로 꾹 눌러 짜요.','밥에 참치를 올리고 마요네즈를 Z자로 뿌려요.','김을 잘게 찢어 올리고 참기름 한 방울이면 끝.'],
+    tip:'참치 기름을 꼭 짜야 밥이 흥건해지지 않아요. 마요는 밥에 섞지 말고 위에 띄워야 안 물러집니다.',
+    sub:'마요가 없으면 참기름+소금, 또는 고추장 반 술로 비벼도 됩니다.'},
+  {id:'kimchi-tuna-rice', name:'김치참치덮밥', emoji:'🍚', level:1, min:3, tools:['microwave'], core:['rice','kimchi','tuna'], opt:['mayo','gim','sesame','gochujang','egg'], soup:false, spicy:1, cost:2200, cleanup:'그릇 1개', blurb:'김치 국물이 밥에 스며드는 3분',
+    steps:['김치를 한입 크기로 송송 썰어요.','밥 위에 김치와 참치를 올리고 랩 없이 1분만 돌려요.','참기름과 김을 올려 비벼요.'],
+    tip:'김치를 1분 돌리면 신맛이 날아가고 국물이 밥에 배어요. 급할 땐 그냥 비벼도 맛있습니다.',
+    sub:'참치가 없으면 스팸이나 계란으로. 매콤하게는 고추장 반 술.'},
+  {id:'spam-egg-rice', name:'스팸계란덮밥', emoji:'🥓', level:1, min:3, tools:['microwave'], core:['rice','ham','egg'], opt:['sauce','mayo','gim','sesame','gochujang'], soup:false, spicy:0, cost:3000, cleanup:'그릇 1개', blurb:'스팸 기름이 밥에 배는 순간',
+    steps:['스팸을 작게 썰어 밥 위에 깔아요.','계란을 올리고 젓가락으로 노른자에 구멍을 뚫어요.','랩을 씌워 1분 30초 → 섞고 30초 더.','간장·마요·김을 올려 마무리.'],
+    tip:'계란에 구멍을 안 뚫으면 ‘펑’ 터집니다. 스팸은 키친타월에 눌러 기름을 빼면 밥이 안 처져요.',
+    sub:'스팸 대신 비엔나소시지나 어묵도 잘 어울려요.'},
+  {id:'mug-egg-bread', name:'머그컵 우유계란빵', emoji:'🧁', level:1, min:3, tools:['microwave'], core:['bread','egg','milk'], opt:['cheese','butter','ham','sesame'], soup:false, spicy:0, cost:1200, cleanup:'머그컵 1개', blurb:'컵 하나로 끝내는 달콤 고소 3분',
+    steps:['식빵을 한입 크기로 찢어 머그컵에 넣어요.','계란과 우유 3큰술을 넣고 잘 섞어요.','40초 돌리고 섞은 뒤 20초 더 — 7부만 채우세요.','치즈나 버터를 올려 마무리.'],
+    tip:'컵을 가득 채우면 부풀어 넘칩니다. 7부만 담고 두 번에 나눠 돌리세요.',
+    sub:'우유가 없으면 물 3큰술 + 버터 반 술. 단맛을 원하면 설탕 반 술.'},
+  {id:'cheese-egg-toast', name:'치즈계란토스트', emoji:'🍞', level:1, min:3, tools:['microwave','airfryer'], core:['bread','egg','cheese'], opt:['mayo','ham','butter','gochujang','milk'], soup:false, spicy:0, cost:2000, cleanup:'그릇 1개', blurb:'빵 가장자리에 계란을 가둬요',
+    steps:['식빵 가장자리에 젓가락으로 홈을 내고 가운데를 살짝 눌러요.','계란을 넣고 노른자에 구멍을 뚫어요.','치즈를 올리고 40초 → 30초 → 20초 나눠 돌려요.','케첩이나 마요를 곁들여요.'],
+    tip:'치즈는 마지막 20초에 올려야 쫄깃하고, 계란은 구멍을 뚫어야 안 터져요.',
+    sub:'전자레인지가 없으면 프라이팬에 약불로 뚜껑 덮어 3분.'},
+  {id:'tuna-cheese-toast', name:'참치치즈토스트', emoji:'🥪', level:1, min:3, tools:['microwave','airfryer'], core:['bread','tuna','cheese'], opt:['mayo','cucumber','greenonion','gochujang'], soup:false, spicy:0, cost:2300, cleanup:'그릇 1개', blurb:'기름 뺀 참치가 빵을 적시지 않게',
+    steps:['참치 기름을 꽉 짜고 마요네즈 1큰술로 버무려요.','식빵에 참치를 얇게 펴고 치즈를 테두리까지 덮어요.','전자레인지 1분 20초 또는 에어프라이어 180℃ 5분.'],
+    tip:'치즈를 테두리까지 덮어야 식빵 가장자리가 안 마릅니다. 참치는 기름을 빼야 빵이 눅눅해지지 않아요.',
+    sub:'마요 대신 고추장 반 술로 매콤하게. 오이나 양파를 잘게 넣으면 식감이 살아요.'},
+  {id:'tofu-kimchi', name:'전자레인지 두부김치', emoji:'🧊', level:1, min:3, tools:['microwave'], core:['tofu','kimchi'], opt:['sesame','gochujang','egg','gim'], soup:false, spicy:1, cost:1800, cleanup:'그릇 1개', blurb:'두부 물기만 빼면 반은 성공',
+    steps:['두부는 1.5cm로 썰어 키친타월에 5분 눌러 물기를 빼요.','그릇에 겹치지 않게 깔고 잘게 썬 김치를 위에 올려요.','랩을 씌워 2분 30초 돌려요.','참기름과 깨를 뿌려 마무리.'],
+    tip:'두부 물기를 빼지 않으면 국물이 밍밍해져요. 김치는 위에만 올려야 두부에서 물이 안 나옵니다.',
+    sub:'김치가 없으면 고추장+간장 양념을 위에. 참치를 올려도 좋아요.'},
+  {id:'micro-egg-steam', name:'전자레인지 계란찜', emoji:'🥚', level:1, min:3, tools:['microwave'], core:['egg'], opt:['greenonion','milk','sauce','cheese'], soup:false, spicy:0, cost:800, cleanup:'그릇 1개', blurb:'거품만 걷어내면 식당 계란찜',
+    steps:['계란 2개에 물 반 컵을 넣고 알끈과 거품을 걷어내요.','대파를 넣고 랩에 구멍을 뚫어 덮어요.','1분 → 젓가락으로 섞기 → 1분 → 1분, 나눠서 돌려요.'],
+    tip:'한 번에 3분 돌리면 구멍 난 스펀지가 됩니다. 1분씩 세 번, 사이사이 섞어야 부드러워요.',
+    sub:'물 대신 우유를 넣으면 더 부드럽고, 간장 반 술이면 간이 딱 맞아요.'},
+  {id:'micro-dumpling', name:'전자레인지 찐만두', emoji:'🥟', level:1, min:3, tools:['microwave'], core:['dumpling'], opt:['sauce','gochujang','sesame','greenonion','mayo'], soup:false, spicy:0, cost:2000, cleanup:'그릇 1개', blurb:'젤 위에 만두 얹고 2분 30초',
+    steps:['접시에 젖은 키친타월을 깔아요.','냉동만두를 겹치지 않게 간격을 두고 올려요.','랩을 씌우고 2분 30초, 1분 쉬고 30초 더.'],
+    tip:'만두끼리 붙이면 껍질이 찢어져요. 간격을 두고, 랩을 꼭 덮어야 촉촉합니다.',
+    sub:'초간장(간장 1:식초 1)이나 고추장+마요 디핑이면 분식집 기분.'},
+  {id:'cold-tofu-sauce', name:'간장두부', emoji:'🥄', level:1, min:2, tools:[], core:['tofu','sauce'], opt:['greenonion','sesame','gochujang','gim'], soup:false, spicy:0, cost:1200, cleanup:'그릇 1개', blurb:'손 안 대고 만드는 2분 냉파',
+    steps:['두부를 2cm로 썰어 키친타월로 물기를 빼요.','간장 2큰술·참기름 1술·대파를 섞어 소스를 만들어요.','두부에 소스를 붓고 깨를 뿌려요.'],
+    tip:'두부 물기를 빼야 소스가 묽어지지 않아요. 참기름은 마지막에 한 방울만 — 많이 넣으면 느끼합니다.',
+    sub:'고추장 반 술을 섞으면 매콤두부. 김을 부숴 올려도 맛있어요.'},
+  {id:'gochujang-tuna-rice', name:'고추장참치비빔밥', emoji:'🌶️', level:1, min:2, tools:[], core:['rice','tuna','gochujang'], opt:['mayo','gim','sesame','egg','greenonion'], soup:false, spicy:2, cost:2300, cleanup:'그릇 1개', blurb:'고추장 반 술이면 밥이 순식간에 사라짐',
+    steps:['밥에 참치 기름을 빼고 올려요.','고추장 1큰술·참기름 1술·마요 반 술을 넣어요.','김과 깨를 뿌리고 비벼요.'],
+    tip:'고추장을 밥에 바로 넣으면 뭉쳐요. 마요 반 술을 먼저 풀어 양념을 묽게 만들면 골고루 비벼집니다.',
+    sub:'덜 맵게는 고추장 반 술만. 마요가 없으면 참기름으로.'},
+  {id:'spam-mayo-rice', name:'스팸마요덮밥', emoji:'🍱', level:1, min:3, tools:['microwave'], core:['rice','ham','mayo'], opt:['egg','gim','gochujang','cheese','sesame'], soup:false, spicy:0, cost:2800, cleanup:'그릇 1개', blurb:'스팸에 마요, 실패가 없는 조합',
+    steps:['스팸을 작게 썰어 전자레인지에 30초 돌려 기름을 빼요.','밥에 스팸을 올리고 마요네즈를 Z자로 뿌려요.','김·참기름·깨로 마무리.'],
+    tip:'스팸을 먼저 30초 돌려 기름을 빼야 느끼하지 않아요. 마요는 밥에 섞지 말고 위에 뿌리세요.',
+    sub:'계란을 하나 올리면 든든해지고, 고추장 반 술이면 매콤하게.'},
+  {id:'milk-cheese-scramble', name:'우유치즈 스크램블', emoji:'🥛', level:1, min:3, tools:['microwave'], core:['egg','milk'], opt:['cheese','bread','ham','butter','greenonion'], soup:false, spicy:0, cost:1500, cleanup:'그릇 1개', blurb:'30초씩 세 번이면 부드러운 스크램블',
+    steps:['계란 2개에 우유 2큰술을 넣고 풀어요.','30초 돌리고 젓가락으로 끌어모으기 — 총 3번.','치즈를 넣고 잔열로 녹여요.'],
+    tip:'30초마다 꺼내 젓가락으로 바깥에서 안으로 끌어모아야 부드러워요. 치즈는 불을 끄고 넣어 잔열로 녹입니다.',
+    sub:'우유가 없으면 물 2큰술. 식빵에 올리면 오픈토스트.'},
+  {id:'micro-odentang', name:'전자레인지 어묵탕', emoji:'🍢', level:1, min:3, tools:['microwave'], core:['fishcake','greenonion','sauce'], opt:['egg','gochujang','ricecake','zucchini','sesame'], soup:true, spicy:0, cost:2000, cleanup:'그릇 1개', blurb:'물 붓고 3분이면 국물 한 그릇',
+    steps:['어묵은 한입 크기로, 대파는 어슷썰기 해요.','그릇에 어묵·대파·간장 1술·물 1컵 반을 넣어요.','랩을 덮고 3분 돌리면 끝.'],
+    tip:'간장은 반 술만 — 어묵 자체가 짜요. 랩을 덮어야 물이 안 마르고 국물이 우러납니다.',
+    sub:'고추장 반 술이면 얼큰 어묵탕. 떡을 넣으면 어묵떡국.'},
+  {id:'cucumber-tuna-mayo-rice', name:'오이참치마요 비빔밥', emoji:'🥒', level:1, min:3, tools:[], core:['rice','tuna','mayo','cucumber'], opt:['gim','sesame','gochujang','egg'], soup:false, spicy:0, cost:2800, cleanup:'그릇 1개', blurb:'아삭한 오이가 느끼함을 잡아요',
+    steps:['오이는 반달 모양으로 썰고 씨 부분을 도려내요.','참치 기름을 빼고 마요 1큰술과 섞어요.','밥에 오이와 참치마요를 올리고 김·깨 뿌려 비벼요.'],
+    tip:'오이 씨를 도려내야 밥에 물이 생기지 않아요. 소금에 2분 절였다가 물기를 빼면 더 아삭합니다.',
+    sub:'오이가 없으면 케첩 반 술이나 김치로. 고추장 반 술이면 매콤하게.'},
+  {id:'tuna-mayo-onigiri', name:'참치마요주먹밥', emoji:'🍙', level:1, min:3, tools:[], core:['rice','tuna','mayo','gim'], opt:['sesame','gochujang','egg','cheese'], soup:false, spicy:0, cost:2200, cleanup:'그릇 1개', blurb:'김은 먹기 직전에 싸야 바삭해요',
+    steps:['참치 기름을 빼고 마요 1큰술·참기름 반 술과 섞어요.','밥에 참치마요를 넣고 한입 크기로 뭉쳐요.','김을 먹기 직전에 감싸요.'],
+    tip:'밥은 미지근할 때 뭉쳐야 잘 붙어요. 김은 미리 싸두면 눅눅해지니 먹기 직전에 감싸세요.',
+    sub:'고추장 반 술로 매콤하게, 깨를 넣으면 고소함이 배가 됩니다.'},
+
+  /* ───────── Lv.2 프라이팬 하나 ───────── */
+  {id:'kimchi-fried-rice', name:'김치볶음밥', emoji:'🍳', level:2, min:7, tools:['pan'], core:['rice','kimchi'], opt:['egg','ham','greenonion','gochujang','sesame','cheese','tuna'], soup:false, spicy:2, cost:2000, cleanup:'프라이팬+그릇 2개', blurb:'찬밥 처리의 정석',
+    steps:['찬밥은 손에 비벼 알을 풀고, 김치는 잘게 썰어요.','기름 두른 팬에 김치를 1분 볶아 신맛을 날려요.','밥을 넣고 센 불에 눌러 붙이듯 2분 볶아요.','불을 끄고 참기름 한 바퀴, 깨를 뿌려요.'],
+    tip:'김치를 먼저 기름에 볶아야 신맛이 날아가요. 간장이나 소금은 맛을 본 뒤 — 김치가 이미 짜요.',
+    sub:'계란후라이·치즈·참치를 올리면 각각 다른 요리가 돼요.'},
+  {id:'egg-fried-rice', name:'계란볶음밥', emoji:'🥚', level:2, min:7, tools:['pan'], core:['rice','egg'], opt:['greenonion','ham','sesame','sauce','cheese','kimchi'], soup:false, spicy:0, cost:1500, cleanup:'프라이팬+그릇 2개', blurb:'계란 반쯤 익었을 때 밥을 넣어요',
+    steps:['달군 팬에 기름을 두르고 계란을 풀어요.','계란이 반쯤 익으면 밥을 바로 넣어요.','센 불에서 눌러 붙이듯 2분 볶고 간장 반 술·대파를 넣어요.'],
+    tip:'계란을 완전히 익히기 전에 밥을 넣어야 계란이 밥을 감싸 고슬고슬해집니다. 소금은 마지막에.',
+    sub:'스팸·김치·치즈를 넣으면 냉장고 정리 볶음밥 완성.'},
+  {id:'spam-kimchi-fried-rice', name:'스팸김치볶음밥', emoji:'🥓', level:2, min:7, tools:['pan'], core:['rice','kimchi','ham'], opt:['egg','cheese','greenonion','sesame','mayo'], soup:false, spicy:2, cost:2800, cleanup:'프라이팬+그릇 2개', blurb:'짠맛 겹치지 않게 순서가 중요',
+    steps:['스팸을 깍둑 썰어 바삭하게 볶아 접시에 덜어요.','같은 팬에 김치를 1분 볶고 밥을 넣어요.','스팸을 다시 넣고 1분 볶아 참기름·깨로 마무리.'],
+    tip:'스팸을 먼저 바삭하게 볶아 기름을 빼야 짠맛이 겹치지 않아요. 소금은 절대 먼저 넣지 마세요.',
+    sub:'계란후라이와 치즈를 올리면 든든한 한 끼.'},
+  {id:'tuna-kimchi-fried-rice', name:'참치김치볶음밥', emoji:'🥫', level:2, min:7, tools:['pan'], core:['rice','kimchi','tuna'], opt:['egg','greenonion','sesame','mayo','cheese'], soup:false, spicy:2, cost:2500, cleanup:'프라이팬+그릇 2개', blurb:'참치 기름까지 넣어야 고소해요',
+    steps:['김치를 잘게 썰어 기름에 1분 볶아요.','참치 기름을 빼고 넣어 30초 볶아요.','밥을 넣고 2분 볶은 뒤 참기름·깨를 뿌려요.'],
+    tip:'참치 기름 한 숟갈을 남겨 넣으면 고소함이 확 살아요. 짠맛은 맛을 본 뒤 간장 반 술만.',
+    sub:'계란후라이·마요를 곁들이면 더 부드러워요.'},
+  {id:'kimchi-pancake', name:'김치전', emoji:'🥞', level:2, min:7, tools:['pan'], core:['kimchi','flour'], opt:['egg','greenonion','cucumber','gochujang','cheese','tuna'], soup:false, spicy:2, cost:1800, cleanup:'프라이팬+그릇 2개', blurb:'반죽은 김치 국물로 하면 간이 딱',
+    steps:['김치를 잘게 썰고 부침가루 1컵에 김치 국물 1/2컵+물을 섞어요.','반죽에 김치와 대파를 넣어요.','기름 두른 팬에 얇게 펴고 중불에서 앞뒤 2분씩 구워요.'],
+    tip:'반죽은 김치 국물로 간을 맞춰야 소금을 덜 넣어요. 얇게 펴야 속까지 바삭합니다.',
+    sub:'계란을 넣으면 더 고소하고, 치즈를 올리면 치즈김치전.'},
+  {id:'zucchini-pancake', name:'애호박전', emoji:'🥒', level:2, min:7, tools:['pan'], core:['zucchini','flour','egg'], opt:['greenonion','gochujang','cheese','sesame'], soup:false, spicy:0, cost:2000, cleanup:'프라이팬+접시 2개', blurb:'절여서 물기 빼면 반죽이 안 흐물',
+    steps:['애호박(또는 버섯)을 0.5cm로 썰어 소금에 5분 절여 물기를 짜요.','부침가루를 묻히고 계란물에 담가요.','약불 팬에서 앞뒤로 2분씩 노릇하게 구워요.'],
+    tip:'절여서 물기를 빼지 않으면 반죽이 흐물거려요. 계란물은 얇게 입혀야 안 부서집니다.',
+    sub:'버섯·감자·오이도 같은 방법으로. 고추장+간장+식초를 곁들이면 맛탕.'},
+  {id:'potato-pancake', name:'감자채전', emoji:'🥔', level:2, min:7, tools:['pan'], core:['potato','flour'], opt:['greenonion','cheese','egg','gochujang'], soup:false, spicy:0, cost:1800, cleanup:'프라이팬+그릇 2개', blurb:'헹궈서 전분기를 빼야 바삭',
+    steps:['감자를 채 썰어 찬물에 헹궈 전분기를 빼요.','부침가루 1/2컵과 감자가 서로 붙을 정도만 반죽해요.','기름을 넉넉히 둘러 앞뒤 3분씩 바삭하게 구워요.'],
+    tip:'감자를 헹구지 않으면 끈적해져요. 반죽은 감자가 살짝 붙을 정도만 — 묽으면 타원형이 됩니다.',
+    sub:'계란을 넣으면 더 노릇해지고, 양파를 채 썰어 넣으면 단맛이 살아요.'},
+  {id:'tofu-egg-pancake', name:'두부계란부침', emoji:'🧊', level:2, min:7, tools:['pan'], core:['tofu','egg'], opt:['greenonion','sauce','sesame','flour','gochujang'], soup:false, spicy:0, cost:1800, cleanup:'프라이팬+접시 2개', blurb:'물기만 꾹 빼면 부서지지 않아요',
+    steps:['두부는 1cm로 썰어 키친타월로 꾹 눌러 물기를 빼요.','계란 1개를 풀어 대파를 섞어요.','두부에 계란물을 입혀 약불에서 앞뒤 2분씩 구워요.'],
+    tip:'두부 물기를 안 빼면 팬에서 터져요. 계란물을 얇게 입히고 중약불에서 천천히 구우세요.',
+    sub:'간장 2:식초 1:참기름 소스에 찍어 먹으면 담백한 맛이 확 살아요.'},
+  {id:'fishcake-stirfry', name:'어묵볶음', emoji:'🍢', level:2, min:7, tools:['pan'], core:['fishcake','sauce'], opt:['greenonion','gochujang','sesame','cucumber','mayo','ricecake'], soup:false, spicy:0, cost:2000, cleanup:'프라이팬+그릇 2개', blurb:'10초 데쳐 기름을 빼면 냄새가 사라져요',
+    steps:['어묵은 한입 크기로 썰어 끓는 물에 10초 데쳐요.','팬에 기름 반 술, 간장 1술, 설탕 반 술을 넣어 거품이 나면','어묵·대파를 넣고 중불에서 2분 볶아요.','참기름·깨를 뿌려 마무리.'],
+    tip:'어묵을 데치면 기름과 비린내가 빠져요. 간장은 반 술만 — 어묵이 이미 짭니다.',
+    sub:'고추장 반 술이면 매콤어묵볶음, 마요를 곁들여도 맛있어요.'},
+  {id:'sausage-ketchup', name:'비엔나 케첩 볶음', emoji:'🌭', level:2, min:5, tools:['pan'], core:['sausage','gochujang'], opt:['greenonion','potato','cheese','mayo','egg','rice'], soup:false, spicy:0, cost:2200, cleanup:'프라이팬+그릇 2개', blurb:'칼집 넣으면 케첩이 안으로 스며들어요',
+    steps:['비엔나소시지에 칼집을 2mm 깊이로 넣어요.','팬에 소시지를 2분 볶아 기름이 나오면 감자(있다면)를 넣어요.','불을 끄고 케첩 2큰술을 넣어 고루 묻혀요.'],
+    tip:'케첩은 불을 끄고 넣어야 타지 않고 새콤함이 살아요. 칼집을 넣으면 속까지 양념이 배요.',
+    sub:'케첩 대신 고추장 1술+물 2술이면 매콤 떡볶이 소스가 돼요.'},
+  {id:'butter-potato', name:'감자버터구이', emoji:'🥔', level:2, min:8, tools:['pan'], core:['potato','butter'], opt:['cheese','greenonion','sesame','gochujang','egg'], soup:false, spicy:0, cost:1800, cleanup:'프라이팬+접시 2개', blurb:'바짝 말려야 버터가 안 튀어요',
+    steps:['감자를 얇게 썰어 물에 5분 담갔다 마다요.','키친타월로 겉면까지 바짝 말려요.','약불 팬에 버터 반 술을 녹이고 감자를 앞뒤 4분씩 구워요.','소금 한 꼬집, 파·치즈를 뿌려요.'],
+    tip:'감자 물기를 안 말리면 버터가 튀고 눅눅해져요. 버터는 약불에서 서서히 녹여야 타지 않습니다.',
+    sub:'에어프라이어 180℃ 15분도 가능. 케첩·마요에 찍어 먹어요.'},
+  {id:'ham-egg-jeon', name:'햄계란전', emoji:'🍳', level:2, min:5, tools:['pan'], core:['ham','egg'], opt:['flour','greenonion','cheese','gochujang','cucumber','bread'], soup:false, spicy:0, cost:2000, cleanup:'프라이팬+접시 2개', blurb:'계란물에 담갔다 올려야 안 부서져요',
+    steps:['햄을 한입 크기로 썰어 계란물(계란 2개+대파)에 담가요.','약불 팬에 햄을 국물째 숟가락으로 올려 사이즈를 잡아요.','앞뒤로 2분씩 노릇하게 구워요.'],
+    tip:'햄과 계란을 따로 부치면 부서져요. 계란물에 담갔다가 함께 부쳐야 한 덩어리로 잡힙니다.',
+    sub:'치즈를 넣으면 치즈햄전, 케첩을 곁들이면 아이도 좋아해요.'},
+  {id:'pan-ramen', name:'프라이팬 라면', emoji:'🍜', level:2, min:7, tools:['pan'], core:['ramen','egg'], opt:['cheese','greenonion','ham','kimchi','ricecake','gochujang'], soup:true, spicy:1, cost:2000, cleanup:'프라이팬+그릇 2개', blurb:'물 550ml, 계란은 마지막 1분',
+    steps:['프라이팬에 물 550ml를 넣고 끓어오르면 라면을 넣어요.','4분 끓이다가 계란을 깨 넣고 1분 더.','불을 줄여야 국물이 안 넘쳐요.'],
+    tip:'계란을 처음부터 넣으면 딱딱해져요. 마지막 1분에 넣어야 반숙이 됩니다. 물은 550ml를 지켜야 짜지 않아요.',
+    sub:'치즈·대파·스팸을 넣으면 즉석 부대라면. 국물이 적으면 물 반 컵 추가.'},
+  {id:'milk-ramen', name:'우유라면', emoji:'🥤', level:2, min:7, tools:['pan','pot'], core:['ramen','milk'], opt:['egg','cheese','greenonion','gochujang','ham'], soup:true, spicy:1, cost:2300, cleanup:'냄비(프라이팬)+그릇 2개', blurb:'마지막 1분에 우유를 넣어야 분리 안 돼요',
+    steps:['물 400ml에 라면과 스프 절반을 넣어 끓여요.','3분 끓인 뒤 우유 200ml와 계란을 넣어요.','1분 더 끓이고 대파·후추로 마무리.'],
+    tip:'우유를 먼저 넣으면 국물이 분리돼요. 라면을 3분 끓인 뒤 마지막 1분에 넣어야 부드럽습니다. 스프는 절반만.',
+    sub:'치즈를 넣으면 더 진해요. 스프를 다 넣으면 너무 짜요.'},
+  {id:'rabokki', name:'라볶이', emoji:'🍢', level:2, min:8, tools:['pan','pot'], core:['ramen','ricecake','gochujang'], opt:['fishcake','egg','cheese','greenonion','ham','sesame'], soup:true, spicy:2, cost:3000, cleanup:'냄비(프라이팬)+그릇 2개', blurb:'떡은 먼저 불리고, 라면은 마지막 3분',
+    steps:['떡을 미지근한 물에 5분 불려요.','물 400ml에 고추장 1술·고춧가루·설탕을 풀어 끓여요.','떡·어묵을 2분 끓이고 라면을 넣어 3분 더.','계란·치즈를 올려 마무리.'],
+    tip:'라면을 처음부터 넣으면 퍼져요. 떡을 먼저 2분 끓인 뒤 라면은 마지막 3분만.',
+    sub:'고추장 대신 케첩 2술이면 안 매운 라볶이. 치즈를 넣으면 매운맛이 완화돼요.'},
+  {id:'spam-tofu-jorim', name:'스팸두부조림', emoji:'🍲', level:2, min:7, tools:['pan'], core:['tofu','ham','sauce'], opt:['greenonion','gochujang','sesame','egg','zucchini'], soup:false, spicy:0, cost:2800, cleanup:'프라이팬+그릇 2개', blurb:'두부를 먼저 노릇하게 굽고 양념을 부어요',
+    steps:['두부를 1.5cm로 썰어 키친타월로 물기를 빼요.','팬에 두부를 양면 3분씩 노릇하게 구워요.','스팸과 간장 2술·설탕 1술·물 반 컵을 부어 3분 졸여요.','대파·깨를 뿌려요.'],
+    tip:'두부를 먼저 구워야 부서지지 않아요. 양념이 거의 졸아들 때 불을 꺼야 짠맛이 진해지지 않습니다.',
+    sub:'고추장 1술을 섞으면 매콤 조림. 다진 마늘 없이 대파만 넣어도 충분해요.'},
+  {id:'street-egg-toast', name:'길거리 계란토스트', emoji:'🥪', level:2, min:6, tools:['pan'], core:['bread','egg','mayo'], opt:['cheese','ham','gochujang','cucumber','butter','milk'], soup:false, spicy:0, cost:2500, cleanup:'프라이팬+접시 2개', blurb:'식빵 사이에 마요를 발라야 안 질어요',
+    steps:['식빵 한쪽에 마요를 발라요.','팬에 계란을 반숙으로 부치고 햄·치즈를 올려요.','식빵으로 덮고 약불에서 앞뒤 2분씩 눌러 구워요.'],
+    tip:'마요를 빵에 발라야 계란 물이 배지 않아요. 계란은 덜 익었을 때 접어야 한 덩어리로 잡힙니다.',
+    sub:'케첩 반 술로 새콤하게. 양배추가 있으면 채 썰어 넣으면 길거리 토스트 완성.'},
+  {id:'tofu-fishcake-stirfry', name:'두부어묵볶음', emoji:'🧊', level:2, min:7, tools:['pan'], core:['tofu','fishcake','sauce'], opt:['greenonion','gochujang','sesame','cucumber','mayo'], soup:false, spicy:0, cost:2300, cleanup:'프라이팬+그릇 2개', blurb:'두부는 먼저 굽고 따로 빼둬야 안 부서져요',
+    steps:['두부는 깍둑 썰어 키친타월로 물기를 빼요.','팬에 두부를 3분 굽고 따로 덜어요.','같은 팬에 어묵과 간장 1술·설탕 반 술을 넣고 2분 볶아요.','두부를 다시 넣고 30초만 볶아요.'],
+    tip:'두부를 먼저 구워 빼두면 부서지지 않아요. 양념을 부은 뒤 오래 볶지 마세요.',
+    sub:'고추장 반 술이면 매콤하게. 대파 대신 쪽파도 좋아요.'},
+  {id:'potato-stirfry', name:'감자채볶음', emoji:'🥔', level:2, min:7, tools:['pan'], core:['potato','greenonion'], opt:['ham','sesame','sauce','gochujang','egg','sausage'], soup:false, spicy:0, cost:1500, cleanup:'프라이팬+그릇 2개', blurb:'전분을 헹궈야 아삭하게 볶여요',
+    steps:['감자를 채 썰어 물에 헹궈 전분을 빼요.','기름을 넉넉히 두른 팬에 감자를 중불에서 3분 볶아요.','투명해지면 대파·소금 한 꼬집을 넣고 1분 더.'],
+    tip:'감자를 헹궈야 아삭하게 볶여요. 소금은 마지막에 — 먼저 넣으면 감자에서 물이 나옵니다.',
+    sub:'스팸이나 소시지를 넣으면 든든해지고, 케첩 반 술로 볶으면 아이 반찬.'},
+  {id:'beansprout-egg-stirfry', name:'콩나물계란볶음', emoji:'🌱', level:2, min:5, tools:['pan'], core:['beansprout','egg'], opt:['greenonion','sesame','sauce','gochujang','ham','kimchi'], soup:false, spicy:0, cost:1200, cleanup:'프라이팬+그릇 2개', blurb:'센 불에 2분만 볶아야 아삭해요',
+    steps:['콩나물은 씻어 물기를 빼고 계란 2개를 풀어요.','팬에 기름을 두르고 콩나물을 센 불에 1분 볶아요.','계란물을 부어 반쯤 익었을 때 크게 저으며 마무리해요.'],
+    tip:'콩나물을 오래 볶으면 물이 생기고 숨이 죽어요. 센 불에 2분 안에 끝내세요.',
+    sub:'김치를 썰어 넣으면 김치콩나물볶음, 간장 반 술로 간을 맞춰요.'},
+  {id:'dumpling-cheese-grill', name:'만두치즈구이', emoji:'🥟', level:2, min:6, tools:['pan','airfryer'], core:['dumpling','cheese'], opt:['gochujang','greenonion','egg','sesame','mayo'], soup:false, spicy:0, cost:2500, cleanup:'프라이팬+접시 2개', blurb:'치즈가 만두를 붙여줘요',
+    steps:['만두 겉에 물을 살짝 묻혀요.','약불 팬에 만두를 올려 4분 굽다가 뒤집어요.','치즈 2장을 올리고 뚜껑을 덮어 1분 — 치즈가 녹으면 끝.'],
+    tip:'만두에 물을 살짝 묻혀야 껍질이 바삭해져요. 치즈를 올린 뒤 뚜껑을 꼭 덮어야 녹아요.',
+    sub:'에어프라이어 180℃ 8분도 가능. 케첩+마요에 찍어 먹어요.'},
+  {id:'sausage-egg-roll', name:'소시지 계란말이', emoji:'🍳', level:2, min:7, tools:['pan'], core:['egg','sausage'], opt:['greenonion','cheese','milk','gochujang','bread'], soup:false, spicy:0, cost:2500, cleanup:'프라이팬+접시 2개', blurb:'덜 익었을 때 말아야 붙어요',
+    steps:['계란 3개에 우유 2술, 비엔나소시지, 대파를 넣고 풀어요.','약불 팬에 계란물을 얇게 부어요.','윗면이 살짝 덜 익었을 때 한쪽부터 말아요.'],
+    tip:'계란물을 한 번에 다 부으면 모양이 무너져요. 2번에 나눠 붓고 덜 익었을 때 말아야 붙어요.',
+    sub:'치즈를 넣으면 치즈계란말이. 케첩을 곁들이면 인기 만점.'},
+  {id:'butter-scramble', name:'버터 계란스크램블', emoji:'🍳', level:2, min:5, tools:['pan'], core:['egg','butter'], opt:['bread','cheese','greenonion','milk','ham'], soup:false, spicy:0, cost:1500, cleanup:'프라이팬+접시 2개', blurb:'아직 덜 익었을 때 불을 끄세요',
+    steps:['계란 2개를 풀어요.','약불 팬에 버터 반 술을 녹이고 계란물을 부어요.','30초마다 젓가락으로 크게 끌어모으세요.','아직 덜 익었을 때 불을 끄고 잔열로 마저 익혀요.'],
+    tip:'덜 익었을 때 불을 끄는 게 포인트예요. 잔열로 마저 익으니 안 보일 정도로 덜 익혀도 됩니다.',
+    sub:'식빵에 올리면 오픈토스트, 치즈를 넣으면 더 부드러워요.'},
+  {id:'tteokbokki', name:'떡볶이', emoji:'🍢', level:2, min:8, tools:['pan','pot'], core:['ricecake','gochujang'], opt:['fishcake','egg','ramen','cheese','greenonion','sausage'], soup:true, spicy:2, cost:2500, cleanup:'냄비(프라이팬)+그릇 2개', blurb:'떡 5분 불리고 양념은 먼저 끓이기',
+    steps:['떡을 미지근한 물에 5분 불려요.','팬에 물 300ml, 고추장 1술, 고춧가루 1술, 설탕 1술을 풀어 끓여요.','양념이 끓으면 떡과 어묵을 넣고 중불에서 5분 졸여요.','대파·삶은 계란을 올려요.'],
+    tip:'떡을 미리 불리지 않으면 겉만 불어 속은 딱딱해요. 양념을 먼저 끓여야 떡에 배어요.',
+    sub:'덜 맵게는 고추장 반 술만. 치즈를 올리면 매운맛이 부드러워져요.'},
+  {id:'tuna-jeon', name:'참치전', emoji:'🥫', level:2, min:7, tools:['pan'], core:['tuna','egg','flour'], opt:['greenonion','cucumber','gochujang','cheese','kimchi'], soup:false, spicy:0, cost:2200, cleanup:'프라이팬+그릇 2개', blurb:'1:1:1로 섞어야 뒤집어도 안 부서져요',
+    steps:['참치 기름을 꽉 짜고 볼에 담아요.','계란·부침가루를 1:1:1로 넣고 되직하게 섞어요.','팬에 숟가락으로 떠서 앞뒤 2분씩 구워요.'],
+    tip:'반죽이 묽으면 뒤집다 부서져요. 1:1:1 비율을 지키고, 한 번에 크게 부치지 마세요.',
+    sub:'김치를 잘게 넣으면 김치참치전. 치즈를 넣으면 고소함이 배가 돼요.'},
+  {id:'bread-pizza', name:'에어프라이어 식빵피자', emoji:'🍕', level:2, min:6, tools:['airfryer','pan','microwave'], core:['bread','cheese'], opt:['ham','gochujang','cucumber','sausage','mayo','tuna'], soup:false, spicy:0, cost:2000, cleanup:'접시 1개', blurb:'식빵 위에 남은 재료 다 올리면 피자',
+    steps:['식빵에 케첩이나 고추장 반 술을 얇게 발라요.','치즈와 잘게 썬 햄·오이·소시지를 올려요.','에어프라이어 180℃ 5분, 또는 프라이팬 뚜껑 덮어 4분.'],
+    tip:'케첩을 너무 많이 바르면 빵이 질어져요. 반 술만 얇게, 치즈는 테두리까지.',
+    sub:'토핑은 냉장고에 남은 것 아무거나. 참치마요나 김치도 잘 어울려요.'},
+
+  /* ───────── Lv.3 조금 각 잡고 (냄비·볶음) ───────── */
+  {id:'kimchi-jjigae', name:'김치찌개', emoji:'🍲', level:3, min:12, tools:['pot'], core:['kimchi','tofu'], opt:['tuna','ham','greenonion','gochujang','potato','zucchini','egg'], soup:true, spicy:2, cost:3000, cleanup:'냄비+그릇 2개', blurb:'김치를 기름에 볶아야 국물이 진해요',
+    steps:['김치를 잘게 썰어 냄비에 기름과 함께 2분 볶아요.','물 2컵 반을 부어 5분 끓여요.','두부·대파를 넣고 3분 더 끓여요.','간은 간장 반 술 또는 소금으로 맛을 봐가며.'],
+    tip:'김치를 기름에 먼저 볶아야 신맛이 날아가고 국물이 진해져요. 두부는 마지막 3분에 넣어야 안 부서집니다.',
+    sub:'참치캔이나 스팸을 넣으면 국물이 더 깊어져요. 덜 맵게는 고춧가루를 생략.'},
+  {id:'budae-jjigae', name:'부대찌개', emoji:'🍲', level:3, min:15, tools:['pot'], core:['ham','kimchi','sausage','tofu'], opt:['ramen','ricecake','greenonion','cheese','gochujang','egg'], soup:true, spicy:2, cost:4000, cleanup:'냄비+그릇 2개', blurb:'스팸·소시지 볶아 기름 낸 뒤 물 부으면 끝',
+    steps:['냄비에 스팸·소시지를 2분 볶아 기름을 내요.','김치를 넣고 1분 볶은 뒤 물 3컵과 고추장 1술을 풀어요.','두부·대파를 넣고 5분 끓여요.','라면은 마지막 3분만, 치즈는 불을 끄고 올려요.'],
+    tip:'스팸·소시지를 먼저 볶아야 국물이 깊어요. 라면을 처음부터 넣으면 퍼지니 마지막 3분만.',
+    sub:'라면이 없으면 떡·우동도 좋아요. 스팸이 없으면 햄이나 소시지만으로.'},
+  {id:'beansprout-kimchi-soup', name:'콩나물김치국', emoji:'🌱', level:3, min:10, tools:['pot'], core:['beansprout','kimchi'], opt:['greenonion','gochujang','tuna','egg','tofu'], soup:true, spicy:1, cost:1500, cleanup:'냄비+그릇 2개', blurb:'찬물에 넣고 뚜껑 덮어 끓이면 비린내가 안 나',
+    steps:['콩나물을 씻어 냄비에 찬물 2컵과 함께 넣어요.','김치 잘게 썬 것과 김치 국물 1/2컵을 넣어요.','뚜껑을 덮고 6분 끓인 뒤 대파·간장 반 술로 간을 맞춰요.'],
+    tip:'콩나물은 찬물에 넣고 뚜껑을 덮어야 비린내가 안 나요. 간은 간장 반 술로 마지막에.',
+    sub:'참치나 계란을 풀어 넣으면 더 든든해요. 밥을 말면 국밥.'},
+  {id:'fishcake-soup', name:'어묵탕', emoji:'🍢', level:3, min:10, tools:['pot'], core:['fishcake','greenonion'], opt:['sauce','gochujang','ricecake','egg','zucchini'], soup:true, spicy:0, cost:2500, cleanup:'냄비+그릇 2개', blurb:'어묵은 끓기 시작하면 2분만',
+    steps:['물 3컵에 간장 1술·다진 대파를 넣고 끓여요.','어묵을 한입 크기로 썰어 넣고 2분 끓여요.','고춧가루 반 술, 참기름 한 방울로 마무리.'],
+    tip:'어묵은 오래 끓이면 퍼져요. 끓기 시작하면 2분만 — 간장은 반 술로 시작해 맛을 봐요.',
+    sub:'떡을 넣으면 어묵떡탕, 고추장 반 술이면 얼큰 어묵탕.'},
+  {id:'tteok-manduk-guk', name:'떡만둣국', emoji:'🥣', level:3, min:12, tools:['pot'], core:['ricecake','dumpling'], opt:['egg','greenonion','gim','sauce','kimchi'], soup:true, spicy:0, cost:3000, cleanup:'냄비+그릇 2개', blurb:'떡 먼저, 만두 나중 — 껍질 안 터져요',
+    steps:['떡을 미지근한 물에 5분 불려요.','냄비에 물 3컵과 간장 1술을 넣어 끓어오르면 떡을 2분 끓여요.','만두를 넣고 3분 더.','계란물과 대파·김을 마지막에.'],
+    tip:'만두를 먼저 넣으면 껍질이 터져요. 떡을 먼저 2분 끓인 뒤 만두를 넣으세요. 계란은 마지막에.',
+    sub:'라면 사리를 넣으면 ‘떡만라국’. 김치를 곁들이면 개운해요.'},
+  {id:'tuna-tofu-jorim', name:'참치두부조림', emoji:'🍲', level:3, min:12, tools:['pot','pan'], core:['tofu','tuna','sauce'], opt:['gochujang','greenonion','kimchi','sesame','egg'], soup:false, spicy:1, cost:2800, cleanup:'냄비(프라이팬)+그릇 2개', blurb:'국물이 남았을 때 불을 꺼야 안 부서져요',
+    steps:['두부를 1.5cm로 썰어 키친타월로 물기를 빼요.','냄비에 두부를 양면 3분씩 노릇하게 구워요.','참치 기름 뺀 것·간장 2술·고추장 1술·물 반 컵을 부어 3분 졸여요.','대파를 올리고 불을 꺼요.'],
+    tip:'양념 국물이 반 정도 남았을 때 불을 끄세요. 다 졸으면 짜지고 두부가 부서집니다.',
+    sub:'고추장을 빼면 담백 간장조림. 김치를 넣으면 김치참치두부조림.'},
+  {id:'chicken-kimchi-jjim', name:'닭가슴살 김치찜', emoji:'🍗', level:3, min:15, tools:['pot','pan'], core:['chicken','kimchi'], opt:['tofu','greenonion','gochujang','ricecake','cheese','sesame'], soup:false, spicy:2, cost:3500, cleanup:'프라이팬(냄비)+그릇 2개', blurb:'10분 이상 끓이면 퍽퍽해져요',
+    steps:['닭가슴살을 한입 크기로 썰어 소금·후추로 5분 밑간해요.','팬에 김치를 1분 볶고 닭가슴살을 올려요.','물 반 컵만 부어 뚜껑을 덮고 중불에서 8분 익혀요.','대파·참기름으로 마무리.'],
+    tip:'물을 넉넉히 부으면 맛이 밍밍해져요. 반 컵만 부어 자작하게 8분 — 그 이상 끓이면 퍽퍽해집니다.',
+    sub:'치즈를 올리면 매운맛이 부드러워지고, 떡을 넣으면 한 그릇 식사.'},
+  {id:'chicken-mushroom-stirfry', name:'닭가슴살버섯볶음', emoji:'🍄', level:3, min:12, tools:['pan'], core:['chicken','zucchini'], opt:['greenonion','sauce','butter','cheese','potato','sesame'], soup:false, spicy:0, cost:3500, cleanup:'프라이팬+그릇 2개', blurb:'결 반대로 썰고 버섯은 센 불에',
+    steps:['닭가슴살은 결 반대로 썰어 간장 반 술·후추로 5분 재워요.','버섯(또는 애호박)은 물기 없이 센 불에 2분 볶아 덜어요.','같은 팬에 닭가슴살을 4분 볶고 버섯을 다시 넣어 1분 볶아요.'],
+    tip:'버섯을 센 불에 먼저 볶아야 물이 생기지 않아요. 닭가슴살은 4분 이상 볶지 마세요.',
+    sub:'버터 반 술로 볶으면 고소함이 살아요. 애호박 대신 양파·감자도 좋아요.'},
+  {id:'beansprout-kimchi-gukbap', name:'콩나물김치국밥', emoji:'🍚', level:3, min:12, tools:['pot'], core:['rice','kimchi','beansprout'], opt:['egg','gim','gochujang','tuna','tofu','greenonion'], soup:true, spicy:1, cost:2000, cleanup:'냄비+그릇 2개', blurb:'국물 3분 끓인 뒤 밥은 1분만',
+    steps:['냄비에 참기름 반 술을 두르고 김치를 1분 볶아요.','물 2컵 반과 콩나물을 넣고 뚜껑을 덮어 6분 끓여요.','밥을 넣고 1분만 끓여요.','계란·김·대파를 올려요.'],
+    tip:'밥을 오래 끓이면 퍼져요. 국물을 먼저 다 끓인 뒤 밥은 1분만 — 그릇에 담을 때는 국물을 먼저!',
+    sub:'참치를 넣으면 감칠맛이, 고추장 반 술이면 얼큰하게.'},
+  {id:'bibim-guksu', name:'비빔국수', emoji:'🍜', level:3, min:12, tools:['pot'], core:['noodle','gochujang'], opt:['cucumber','egg','sesame','kimchi','tuna','mayo'], soup:false, spicy:2, cost:1800, cleanup:'냄비+그릇 2개', blurb:'찬물에 바짝 헹궈 물기를 꽉 짜요',
+    steps:['끓는 물에 소면을 3분 삶아 찬물에 바짝 헹궈요.','고추장 1·간장 1·설탕 1·참기름 1을 섞어 양념을 만들어요.','면과 양념을 비빈 뒤 오이·삶은 계란을 올려요.'],
+    tip:'면 물기를 꽉 짜지 않으면 양념이 묽어져요. 양념은 미리 섞어두면 골고루 배어요.',
+    sub:'양념이 없으면 고추장 1·케첩 1·설탕 반으로. 김치·참치를 넣으면 든든해요.'},
+  {id:'janchi-guksu', name:'잔치국수', emoji:'🍜', level:3, min:12, tools:['pot'], core:['noodle','egg','greenonion','sauce'], opt:['zucchini','kimchi','tuna','gim','potato'], soup:true, spicy:0, cost:2200, cleanup:'냄비+그릇 2개', blurb:'소면은 따로 삶아 찬물에 헹궈 국물에 나중에',
+    steps:['냄비에 물 3컵, 간장 2술, 참기름 반 술을 넣어 국물을 끓여요.','소면은 다른 냄비에 3분 삶아 찬물에 헹궈요.','그릇에 면을 담고 국물을 붓고 계란·대파·김을 올려요.'],
+    tip:'면을 국물에 같이 삶으면 불어요. 따로 삶아 찬물에 헹궈 국물에 나중에 담그세요.',
+    sub:'애호박을 채 썰어 넣으면 더 시원해요. 김치를 곁들이면 개운합니다.'},
+  {id:'fishcake-udon', name:'어묵우동', emoji:'🍜', level:3, min:12, tools:['pot'], core:['noodle','fishcake','greenonion','sauce'], opt:['egg','kimchi','ricecake','gochujang','cheese'], soup:true, spicy:1, cost:2800, cleanup:'냄비+그릇 2개', blurb:'물 2컵, 간장 1술 — 짜지 않게',
+    steps:['물 2컵에 간장 1술·참기름 한 방울을 넣고 끓여요.','어묵을 썰어 3분 끓여 국물을 내요.','우동면을 넣고 2분, 계란·대파를 넣어 마무리.'],
+    tip:'간장은 1술부터 — 우동면 자체에 간이 있어요. 어묵을 먼저 3분 끓여야 국물이 제맛입니다.',
+    sub:'고추장 반 술이면 얼큰우동. 치즈를 넣으면 부드러워요.'},
+  {id:'beansprout-tofu-soup', name:'콩나물두부국', emoji:'🌱', level:3, min:10, tools:['pot'], core:['beansprout','tofu','greenonion'], opt:['sauce','egg','kimchi','gochujang','tuna','sesame'], soup:true, spicy:0, cost:1800, cleanup:'냄비+그릇 2개', blurb:'두부는 마지막 2분만 끓여요',
+    steps:['콩나물을 찬물에 넣고 뚜껑을 덮어 5분 끓여요.','두부를 깍둑 썰어 넣고 2분 더 끓여요.','간장 반 술·대파·참기름으로 간을 맞춰요.'],
+    tip:'두부를 오래 끓이면 부서지고 구멍이 나요. 마지막 2분만. 간장은 반 술부터.',
+    sub:'김치를 넣으면 콩나물김치국, 계란을 풀면 계란콩나물국.'},
+  {id:'spam-potato-jorim', name:'스팸감자조림', emoji:'🍲', level:3, min:12, tools:['pot','pan'], core:['ham','potato','sauce'], opt:['gochujang','greenonion','sesame','cheese','sausage'], soup:false, spicy:0, cost:2800, cleanup:'냄비(프라이팬)+그릇 2개', blurb:'감자를 3분 데친 뒤 조려야 속까지 빨리 익어요',
+    steps:['감자는 깍둑 썰어 끓는 물에 3분 데쳐요.','냄비에 간장 2술·설탕 1술·물 반 컵을 끓여요.','스팸과 감자를 넣어 중불에서 5분 졸여요.','대파·깨를 뿌려요.'],
+    tip:'감자를 데쳐두면 속까지 빨리 익어요. 간장 2술보다 많으면 짜니 조절하세요.',
+    sub:'고추장 1술이면 매콤조림. 비엔나소시지를 넣어도 맛있어요.'},
+  {id:'egg-soup', name:'계란국', emoji:'🥚', level:3, min:10, tools:['pot'], core:['egg','greenonion','sauce'], opt:['gim','milk','tofu','noodle','rice'], soup:true, spicy:0, cost:1000, cleanup:'냄비+그릇 2개', blurb:'물이 팔팔 끓을 때 계란물을 가늘게',
+    steps:['냄비에 물 2컵 반과 간장 반 술을 넣고 팔팔 끓여요.','계란 2개를 풀어 젓가락에 걸쳐 가늘게 부어요.','10초 있다가 젓가락으로 살살 저어요.','대파·참기름·김을 넣어요.'],
+    tip:'계란물은 물이 턱 끓을 때 가늘게 부어야 계란띠가 예뻐요. 부은 뒤 바로 휘젓지 마세요.',
+    sub:'두부나 떡을 넣으면 국물이 더 든든해요. 밥을 말면 계란국밥.'},
+  {id:'airfryer-dumpling', name:'에어프라이어 바삭만두', emoji:'🥟', level:3, min:10, tools:['airfryer'], core:['dumpling'], opt:['gochujang','mayo','sauce','cheese','sesame'], soup:false, spicy:0, cost:2000, cleanup:'접시 1개', blurb:'기름 없이도 군만두보다 바삭',
+    steps:['냉동만두에 기름 반 술을 골고루 묻혀요.','에어프라이어 180℃에서 5분 돌려요.','한 번 흔들어준 뒤 4분 더 — 껍질이 부풀면 끝.'],
+    tip:'오일을 안 묻히면 껍질이 마르기만 해요. 반 술만 발라주고 중간에 한 번 흔들어야 고루 익어요.',
+    sub:'케첩+마요, 간장+식초에 찍어요. 치즈를 마지막 2분 올려도 좋아요.'},
+  {id:'airfryer-chicken', name:'에어프라이어 닭가슴살', emoji:'🍗', level:3, min:12, tools:['airfryer'], core:['chicken'], opt:['gochujang','mayo','butter','cheese','cucumber','sauce'], soup:false, spicy:0, cost:3000, cleanup:'접시 1개', blurb:'밑간 5분, 뒤집기는 한 번만',
+    steps:['닭가슴살에 소금·후추·간장 반 술로 5분 밑간해요.','에어프라이어 180℃에서 6분, 뒤집어서 4분 더.','남은 열로 2분 쉬었다가 썰어요.'],
+    tip:'바로 썰면 육즙이 다 빠져요. 2분 쉬었다가 썰고, 200℃로 올리면 겉만 타니 180℃를 지키세요.',
+    sub:'고추장+마요 소스 or 케첩. 버터를 발라도 고소해요.'},
+  {id:'airfryer-potato', name:'에어프라이어 감자구이', emoji:'🥔', level:3, min:15, tools:['airfryer'], core:['potato'], opt:['butter','cheese','mayo','gochujang','greenonion','sesame'], soup:false, spicy:0, cost:1800, cleanup:'접시 1개', blurb:'웨지로 썰어 200℃ 12분',
+    steps:['감자를 웨지 모양으로 썰어 물에 5분 담갔다 마다요.','키친타월로 바짝 말리고 기름 반 술을 버무려요.','200℃에서 6분, 흔들고 6분 더.'],
+    tip:'물기를 안 말리면 쪄지고, 기름을 안 바르면 마르기만 해요. 웨지는 얇을수록 바삭해요.',
+    sub:'치즈소스나 마요+케첩에 찍어요. 버터를 올려도 좋아요.'}
+];
+
+/* ════════════════════════ 2. 상태 & 저장 ════════════════════════ */
+const TAU = Math.PI * 2;
+const DELIVERY = 18000;
+const STORE_KEY = 'naengpa-roulette-v1';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const state = {
+  selected: new Set(),
+  custom: [],            // [{id, name}]
+  level: 2,
+  tools: new Set(TOOLS.map(t => t.id)),
+  soupOnly: false,
+  spicy: 'any',
+  sound: false,
+  spinning: false,
+  candidates: [],
+  notices: [],
+  hasSel: false,
+  result: null
+};
+const store = { saved: 0, count: 0, sound: false };
+
+function loadStore(){
+  try {
+    const j = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    store.saved = Math.max(0, Number(j.saved) || 0);
+    store.count = Math.max(0, Number(j.count) || 0);
+    store.sound = !!j.sound;
+  } catch (e) {}
+  state.sound = store.sound;
+}
+function saveStore(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: store.saved, count: store.count, sound: store.sound })); } catch (e) {}
+}
+
+/* ════════════════════════ 3. 유틸 ════════════════════════ */
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+const norm = s => String(s).replace(/\s+/g, '').toLowerCase();
+
+/* 별칭 사전: 직접 입력 → 칩 매칭 */
+const ALIAS_EXACT = {};
+const ALIAS_LIST = [];
+INGREDIENTS.forEach(ing => {
+  const names = new Set([ing.name, ...ing.name.split('/'), ...ing.alias]);
+  names.forEach(nm => {
+    const k = norm(nm);
+    if (!k) return;
+    if (!(k in ALIAS_EXACT)) ALIAS_EXACT[k] = ing.id;
+    if (k.length >= 2) ALIAS_LIST.push({k, id: ing.id});
+  });
+});
+ALIAS_LIST.sort((a, b) => b.k.length - a.k.length);
+
+function resolveIngredient(raw){
+  const n = norm(raw);
+  if (!n) return null;
+  if (ALIAS_EXACT[n]) return {id: ALIAS_EXACT[n], matched: n};
+  for (const {k, id} of ALIAS_LIST){
+    if (n.includes(k)) return {id, matched: k};
+  }
+  return null;
+}
+
+/* ════════════════════════ 4. 후보 계산 ════════════════════════ */
+function buildPool(){
+  const selIds = [...state.selected].filter(id => ING_MAP[id]);
+  const selSet = new Set(selIds);
+  const hasSel = selIds.length > 0;
+
+  const toolOk = r => r.tools.length === 0 || r.tools.some(t => state.tools.has(t));
+  const soupOk = r => !state.soupOnly || !!r.soup;
+  const spicyOk = r => state.spicy === 'any' || (state.spicy === 'mild' ? r.spicy <= 1 : r.spicy >= 2);
+  const missOf = r => r.core.filter(i => !selSet.has(i));
+  const hitOf = r => r.core.filter(i => selSet.has(i)).length;
+  const optHitOf = r => r.opt.filter(i => selSet.has(i)).length;
+  const pctOf = r => r.core.length ? Math.round(hitOf(r) / r.core.length * 100) : 100;
+
+  function gather(o){
+    const useSel = hasSel && !o.ignoreSel;
+    const list = RECIPES.filter(r =>
+      (o.noTools || toolOk(r)) &&
+      (o.noSoup || soupOk(r)) &&
+      (o.noSpicy || spicyOk(r)) &&
+      (o.anyLevel || r.level === state.level) &&
+      (!useSel || hitOf(r) > 0)
+    );
+    const full = [], one = [], similar = [];
+    for (const r of list){
+      if (!useSel){ full.push({r, tier:'full', missing:[], match:100, optHit:0}); continue; }
+      const m = missOf(r);
+      const item = {r, tier:'full', missing:m, match:pctOf(r), optHit:optHitOf(r)};
+      if (m.length === 0) full.push(item);
+      else if (m.length === 1){ item.tier = 'one'; one.push(item); }
+      else { item.tier = 'similar'; similar.push(item); }
+    }
+    similar.sort((a, b) => b.match - a.match || b.optHit - a.optHit);
+    return {full: shuffle(full), one: shuffle(one), similar, total: list.length};
+  }
+  const count = g => g.full.length + g.one.length + g.similar.length;
+  const notices = [];
+  let levelRelaxed = false, filterRelaxed = false;
+
+  let g = gather({});
+  if (count(g) === 0){
+    g = gather({anyLevel:true}); levelRelaxed = true;
+    if (count(g) > 0) notices.push('고른 레벨에 딱 맞는 메뉴가 없어 다른 레벨에서 찾았어요.');
+  }
+  if (count(g) === 0){
+    g = gather({anyLevel:true, noSoup:true, noSpicy:true, noTools:true}); filterRelaxed = true;
+    if (count(g) > 0) notices.push('필터를 풀고 가장 가까운 메뉴를 찾았어요.');
+  }
+  if (count(g) === 0){
+    g = gather({anyLevel:true, noSoup:true, noSpicy:true, noTools:true, ignoreSel:true}); filterRelaxed = true;
+    notices.push('고른 재료가 들어가는 메뉴가 없어서 다른 메뉴로 대신했어요.');
+  }
+
+  const out = [];
+  const pushUpTo = (arr, lim) => { for (const it of arr){ if (out.length >= lim) break; out.push(it); } };
+  pushUpTo(g.full, 8);
+  if (out.length < 8) pushUpTo(g.one, 8);
+  if (out.length < 4){
+    const room = (g.full.length + g.one.length === 0) ? 8 : 4;
+    for (const it of g.similar){
+      if (out.length >= room) break;
+      out.push(it);
+    }
+  }
+  if (out.length < 4){
+    let extras = RECIPES.filter(r => toolOk(r) && soupOk(r) && spicyOk(r) && r.level === state.level && !out.some(o => o.r === r));
+    if (!extras.length) extras = RECIPES.filter(r => !out.some(o => o.r === r));
+    extras = shuffle(extras).sort((a, b) => optHitOf(b) - optHitOf(a));
+    let added = 0;
+    for (const r of extras){
+      if (out.length >= 4) break;
+      const h = hitOf(r);
+      out.push({r, tier: h > 0 ? 'similar' : 'level', missing:missOf(r), match:pctOf(r), optHit:optHitOf(r)});
+      added++;
+    }
+    if (added && !notices.length) notices.push('후보가 적어 가까운 메뉴로 채웠어요.');
+  }
+
+  let candidates = out.map(it => Object.assign({}, it, {levelRelaxed, filterRelaxed, hasSel}));
+  if (candidates.length === 0){
+    candidates = shuffle(RECIPES).slice(0, 8).map(r => ({r, tier:'similar', missing:[], match:100, optHit:0, levelRelaxed:true, filterRelaxed:true, hasSel}));
+  }
+  return {candidates, notices, hasSel, levelRelaxed, filterRelaxed};
+}
+
+function recompute(){
+  if (state.spinning) return;
+  const res = buildPool();
+  state.candidates = res.candidates;
+  state.notices = res.notices;
+  state.hasSel = res.hasSel;
+  renderCandList();
+  renderPoolStatus();
+  drawWheel();
+}
+
+/* ════════════════════════ 5. 룰렛 렌더링 & 회전 ════════════════════════ */
+const wheelCanvas = $('#wheel');
+let rotation = -Math.PI / 2;
+const PALETTE = [
+  {bg:'#E5452B', fg:'#FFFFFF'},
+  {bg:'#FFD24A', fg:'#2B2520'},
+  {bg:'#3E9B72', fg:'#FFFFFF'},
+  {bg:'#F58A2E', fg:'#FFFFFF'},
+  {bg:'#FFE6C7', fg:'#2B2520'},
+  {bg:'#F7A98E', fg:'#2B2520'}
+];
+function paletteFor(n){
+  const arr = [];
+  for (let i = 0; i < n; i++){
+    let idx = i % PALETTE.length;
+    if (i > 0 && PALETTE[idx].bg === arr[i - 1].bg) idx = (idx + 1) % PALETTE.length;
+    if (i === n - 1 && n > 1 && PALETTE[idx].bg === arr[0].bg) idx = (idx + 1) % PALETTE.length;
+    if (i > 0 && PALETTE[idx].bg === arr[i - 1].bg) idx = (idx + 1) % PALETTE.length;
+    arr.push(PALETTE[idx]);
+  }
+  return arr;
+}
+function wheelLabel(r){
+  return r.name.replace(/^에어프라이어\s+/, '').replace(/^전자레인지\s+/, '').replace(/^머그컵\s+/, '');
+}
+function pointerIdx(rot, n){
+  const slice = TAU / n;
+  let a = (-Math.PI / 2 - rot) % TAU;
+  if (a < 0) a += TAU;
+  return Math.floor(a / slice) % n;
+}
+function drawWheel(poolOverride){
+  const cands = poolOverride || state.candidates;
+  if (!cands || !cands.length) return;
+  const rect = wheelCanvas.getBoundingClientRect();
+  const size = Math.max(180, Math.round(rect.width || 380));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const px = Math.round(size * dpr);
+  if (wheelCanvas.width !== px || wheelCanvas.height !== px){ wheelCanvas.width = px; wheelCanvas.height = px; }
+  const ctx = wheelCanvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+  const cx = size / 2, cy = size / 2, R = size / 2 - 5;
+  const hubR = R * 0.30;
+
+  // 바깥 흰 테두리 + 그림자
+  ctx.save();
+  ctx.shadowColor = 'rgba(43,37,32,.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.restore();
+
+  const n = cands.length;
+  const slice = TAU / n;
+  const rim = R - 8;
+  const colors = paletteFor(n);
+  const FONT = '"Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+
+  for (let i = 0; i < n; i++){
+    const a0 = rotation + i * slice, a1 = a0 + slice;
+    const col = colors[i];
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rim, a0, a1); ctx.closePath();
+    ctx.fillStyle = col.bg; ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.stroke();
+
+    const mid = a0 + slice / 2;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(mid);
+    const flipped = Math.cos(mid) < 0;
+    if (flipped) ctx.rotate(Math.PI);
+    ctx.fillStyle = col.fg; ctx.textAlign = flipped ? 'left' : 'right'; ctx.textBaseline = 'middle';
+    const str = cands[i].r.emoji + ' ' + wheelLabel(cands[i].r);
+    const maxW = rim - hubR - 26;
+    let fs = Math.max(11, Math.min(18, size * 0.042));
+    ctx.font = `800 ${fs}px ${FONT}`;
+    while (ctx.measureText(str).width > maxW && fs > 10){
+      fs -= 1; ctx.font = `800 ${fs}px ${FONT}`;
+    }
+    ctx.fillText(str, flipped ? -(rim - 16) : (rim - 16), 0);
+    ctx.restore();
+  }
+
+  // 가운데 허브
+  ctx.beginPath(); ctx.arc(cx, cy, hubR, 0, TAU);
+  ctx.fillStyle = '#FFF7EC'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#F1DDC3'; ctx.stroke();
+
+  // 테두리 링
+  ctx.beginPath(); ctx.arc(cx, cy, R - 3.5, 0, TAU);
+  ctx.lineWidth = 5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+}
+
+/* ── 소리 (Web Audio, 기본 무음) ── */
+let audioCtx = null;
+function ensureAudio(){
+  if (!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+function playTick(){
+  if (!state.sound) return;
+  const ac = ensureAudio(); if (!ac) return;
+  try {
+    const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(1500, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.08, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.06);
+  } catch (e) {}
+}
+function playWin(){
+  if (!state.sound) return;
+  const ac = ensureAudio(); if (!ac) return;
+  try {
+    const t0 = ac.currentTime;
+    [523.25, 659.25, 783.99].forEach((f, i) => {
+      const t = t0 + i * 0.09;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.3);
+    });
+  } catch (e) {}
+}
+
+function spin(){
+  if (state.spinning) return;
+  recompute();
+  const pool = state.candidates.slice();
+  if (!pool.length) return;
+  state.spinning = true;
+  document.body.classList.add('spinning');
+  const btn = $('#spinBtn'), label = $('#spinLabel');
+  btn.disabled = true; btn.classList.add('spinning'); label.textContent = '돌아가는 중';
+  ensureAudio();
+
+  const n = pool.length, slice = TAU / n;
+  const winner = Math.floor(Math.random() * n);
+  const base = -Math.PI / 2 - (winner + 0.5) * slice;
+  let final = base + TAU * (5 + Math.floor(Math.random() * 3));
+  while (final < rotation + TAU * 4.5) final += TAU;
+  const start = rotation, delta = final - start;
+  const dur = reduceMotion ? 1200 : 4300 + Math.random() * 500;
+  const t0 = performance.now();
+  let lastIdx = pointerIdx(start, n), lastTick = 0;
+
+  function frame(now){
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 4);
+    rotation = start + delta * e;
+    drawWheel(pool);
+    const idx = pointerIdx(rotation, n);
+    if (idx !== lastIdx){
+      lastIdx = idx;
+      if (now - lastTick > 42){ playTick(); lastTick = now; }
+    }
+    if (t < 1) requestAnimationFrame(frame);
+    else finishSpin(pool);
+  }
+  requestAnimationFrame(frame);
+}
+
+function finishSpin(pool){
+  rotation = ((rotation % TAU) + TAU) % TAU;
+  state.spinning = false;
+  document.body.classList.remove('spinning');
+  const btn = $('#spinBtn'), label = $('#spinLabel');
+  btn.disabled = false; btn.classList.remove('spinning'); label.textContent = '돌려!';
+  const w = pointerIdx(rotation, pool.length);
+  const cand = pool[w] || pool[0];
+  drawWheel(pool);
+  playWin();
+  showResult(cand);
+}
+
+/* ════════════════════════ 6. 결과 카드 ════════════════════════ */
+function ingChipHtml(id, owned, optional){
+  const nm = esc(ingName(id));
+  if (owned) return `<span class="ing">✓ ${nm}</span>`;
+  if (optional) return `<span class="ing maybe">+ ${nm}</span>`;
+  return `<span class="ing no">✗ ${nm} · 없음</span>`;
+}
+
+function showResult(cand){
+  const r = cand.r;
+  const ownedIds = [...state.selected].filter(id => ING_MAP[id]);
+  const owned = new Set(ownedIds);
+  const hasSel = ownedIds.length > 0;
+  const saveAmt = Math.max(0, DELIVERY - r.cost);
+
+  store.saved += saveAmt; store.count += 1; saveStore(); renderSavings();
+  state.result = {
+    r, tier: cand.tier, missing: cand.missing.slice(), match: cand.match,
+    levelRelaxed: !!cand.levelRelaxed, filterRelaxed: !!cand.filterRelaxed,
+    owned: ownedIds.slice(), saveAmt, hasSel
+  };
+
+  let matchClass = '', matchHtml = '';
+  if (!hasSel){
+    matchHtml = `<b>Lv.${r.level} ${LEVELS[r.level].name} 추천</b> — 재료를 안 골라서 레벨로만 골랐어요.`;
+  } else if (cand.tier === 'full'){
+    matchHtml = `<b>재료 100% 일치</b> — 고른 재료만으로 바로 됩니다.`;
+  } else if (cand.tier === 'one'){
+    matchClass = 'one';
+    matchHtml = `<b>‘${esc(ingName(cand.missing[0]))}’ 하나만 더 있으면</b> — 지금 일치 ${cand.match}%`;
+  } else if (cand.tier === 'level'){
+    matchClass = 'similar';
+    matchHtml = `<b>Lv.${r.level} ${LEVELS[r.level].name} 추천</b> — 고른 재료로 딱 맞는 메뉴가 적어서 레벨 추천으로 왔어요.`;
+  } else {
+    matchClass = 'similar';
+    matchHtml = `<b>가장 비슷한 메뉴</b> — 일치 ${cand.match}%` + (cand.missing.length ? ` · 빠진 재료: ${cand.missing.map(id => esc(ingName(id))).join(', ')}` : '');
+  }
+  if (cand.levelRelaxed) matchHtml += `<br><span class="mini">고른 레벨에 딱 맞는 메뉴가 없어서 다른 레벨에서 골랐어요.</span>`;
+  if (cand.filterRelaxed) matchHtml += `<br><span class="mini">조건이 너무 빡빡해서 필터를 조금 풀고 골랐어요.</span>`;
+
+  const spicyTxt = ['안 매움', '순한 편', '보통 맵기', '매콤함'][Math.min(3, r.spicy)];
+  const coreChips = r.core.map(id => ingChipHtml(id, owned.has(id), false)).join('');
+  const optSet = [...new Set(r.opt)];
+  const optOwned = optSet.filter(id => owned.has(id));
+  const optMissing = optSet.filter(id => !owned.has(id));
+  const optChips = optOwned.map(id => ingChipHtml(id, true, true)).join('') + optMissing.map(id => ingChipHtml(id, false, true)).join('');
+
+  const el = $('#result');
+  el.innerHTML = `
+    <div class="result-inner">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="r-left">
+        <div class="r-kicker">
+          <span class="stamp">오늘의 당첨</span>
+          <span class="r-level">Lv.${r.level} · ${esc(LEVELS[r.level].name)}</span>
+        </div>
+        <div class="r-title-row">
+          <div class="r-emoji" aria-hidden="true">${r.emoji}</div>
+          <div>
+            <h2 id="r-name">${esc(r.name)}</h2>
+            <p class="r-blurb">${esc(r.blurb)}</p>
+          </div>
+        </div>
+        <p class="r-match ${matchClass}">${matchHtml}</p>
+        <div class="r-badges">
+          <span class="badge">⏱ ${r.min}분</span>
+          <span class="badge">🍽 설거지: ${esc(r.cleanup)}</span>
+          <span class="badge">🌶 ${spicyTxt}</span>
+          ${r.soup ? '<span class="badge">🥣 국물 있음</span>' : ''}
+        </div>
+        <div class="saved-flash">
+          <div>
+            <span class="saved-label">이걸로 아낀 배달비</span>
+            <strong class="saved-amt">${fmt(saveAmt)}원</strong>
+          </div>
+          <p class="saved-calc">배달 1인 18,000원 − 집 재료 원가 약 ${fmt(r.cost)}원 (추정)</p>
+        </div>
+        <h3>사용 재료 <small>✓ 보유 · ✗ 없음 · + 있으면 좋음</small></h3>
+        <div class="ing-block">
+          <h4>꼭 필요한 재료</h4>
+          <div class="ing-chips">${coreChips}</div>
+        </div>
+        ${optSet.length ? `<div class="ing-block"><h4>있으면 좋은 재료</h4><div class="ing-chips">${optChips}</div></div>` : ''}
+        <p class="tiny">물·소금·설탕·식용유·후추·고춧가루·식초는 기본으로 있다고 쳤어요.</p>
+      </div>
+      <div class="r-right">
+        <h3>초간단 레시피</h3>
+        <ol class="steps">
+          ${r.steps.map((s, i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}
+        </ol>
+        <div class="tip-box">
+          <span class="tip-label">실패 방지 한 줄 팁</span>
+          <p>${esc(r.tip)}</p>
+        </div>
+        <div class="sub-box">
+          <span class="sub-label">대체 재료 팁</span>
+          <p>${esc(r.sub)}</p>
+        </div>
+        <div class="r-actions">
+          <button id="saveImgBtn" class="btn btn-primary" type="button">🖼 결과 카드 이미지 저장</button>
+          <button id="copyBtn" class="btn btn-butter" type="button">📋 텍스트 복사</button>
+          <button id="shareBtn" class="btn btn-ink" type="button">📤 공유</button>
+          <button id="againBtn" class="btn btn-ghost" type="button">🎲 한 판 더</button>
+        </div>
+      </div>
+    </div>`;
+  el.hidden = false;
+
+  $('#saveImgBtn').addEventListener('click', saveResultImage);
+  $('#copyBtn').addEventListener('click', async () => {
+    const ok = await copyText(buildShareText());
+    toast(ok ? '레시피 텍스트를 복사했어요 📋' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+  });
+  $('#shareBtn').addEventListener('click', shareResult);
+  $('#againBtn').addEventListener('click', () => {
+    $('#wheelCard').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'center'});
+    setTimeout(spin, reduceMotion ? 30 : 260);
+  });
+
+  spawnConfetti();
+  setTimeout(() => {
+    el.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+  }, 130);
+}
+
+function spawnConfetti(){
+  if (reduceMotion) return;
+  const box = $('#confetti');
+  if (!box) return;
+  const colors = ['#E5452B', '#FFD24A', '#3E9B72', '#F58A2E', '#F7A98E', '#2B2520'];
+  let html = '';
+  for (let i = 0; i < 26; i++){
+    const x = 4 + Math.random() * 92;
+    const dx = (Math.random() - 0.5) * 160;
+    const d = (0.8 + Math.random() * 0.8).toFixed(2);
+    const delay = (Math.random() * 0.25).toFixed(2);
+    const r = Math.round(Math.random() * 360);
+    const c = colors[i % colors.length];
+    html += `<span style="--x:${x}%;--dx:${dx.toFixed(0)}px;--d:${d}s;--r:${r}deg;--c:${c};animation-delay:${delay}s"></span>`;
+  }
+  box.innerHTML = html;
+  setTimeout(() => { if (box) box.innerHTML = ''; }, 2200);
+}
+
+/* ── 텍스트 & 공유 ── */
+function buildShareText(){
+  const sr = state.result; if (!sr) return '';
+  const r = sr.r, owned = new Set(sr.owned), hasSel = sr.hasSel;
+  let head = '';
+  if (!hasSel) head = `Lv.${r.level} ${LEVELS[r.level].name} 추천`;
+  else if (sr.tier === 'full') head = '재료 100% 일치 — 고른 재료만으로 바로 가능';
+  else if (sr.tier === 'one') head = `‘${ingName(sr.missing[0])}’ 하나만 더 있으면 가능 (일치 ${sr.match}%)`;
+  else if (sr.tier === 'level') head = `Lv.${r.level} ${LEVELS[r.level].name} 추천`;
+  else head = `가장 비슷한 메뉴 (일치 ${sr.match}%${sr.missing.length ? ' · 빠진 재료: ' + sr.missing.map(ingName).join(', ') : ''})`;
+
+  const lines = [];
+  lines.push(`🍳 냉파 룰렛 — 오늘의 냉파 메뉴: ${r.name}`);
+  lines.push(r.blurb);
+  lines.push('');
+  lines.push(`⏱ ${r.min}분 · Lv.${r.level} ${LEVELS[r.level].name} · 설거지 ${r.cleanup} · ${['안 매움','순한 편','보통 맵기','매콤함'][Math.min(3, r.spicy)]}${r.soup ? ' · 국물 있음' : ''}`);
+  lines.push(`💰 이걸로 아낀 배달비 약 ${fmt(sr.saveAmt)}원 (배달 18,000원 − 재료 원가 약 ${fmt(r.cost)}원)`);
+  lines.push(`✅ ${head}`);
+  lines.push('');
+  lines.push('[꼭 필요한 재료]');
+  r.core.forEach(id => lines.push(`· ${ingName(id)} ${owned.has(id) ? '✓ 보유' : '✗ 없음'}`));
+  const optSet = [...new Set(r.opt)];
+  if (optSet.length){
+    lines.push('[있으면 좋은 재료]');
+    optSet.forEach(id => lines.push(`· ${ingName(id)} ${owned.has(id) ? '✓ 보유' : '· 없어도 됨'}`));
+  }
+  lines.push('');
+  lines.push('[초간단 레시피]');
+  r.steps.forEach((s, i) => lines.push(`${i + 1}. ${s}`));
+  lines.push('');
+  lines.push(`[실패 방지 한 줄 팁] ${r.tip}`);
+  lines.push(`[대체 재료] ${r.sub}`);
+  lines.push('');
+  lines.push('— 냉파 룰렛 · 5분 한 끼 (첫선 출품작 · 로그인·서버 없음)');
+  return lines.join('\n');
+}
+
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+async function shareResult(){
+  const sr = state.result; if (!sr) return;
+  const text = buildShareText();
+  if (navigator.share){
+    try {
+      await navigator.share({title: `냉파 룰렛 — ${sr.r.name}`, text});
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const ok = await copyText(text);
+  toast(ok ? '이 브라우저는 공유를 지원하지 않아 텍스트를 복사했어요 📋' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+}
+
+/* ── 결과 카드 이미지 (Canvas PNG) ── */
+const CARD_FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif';
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+  }
+}
+function wrapLines(ctx, text, maxWidth){
+  const lines = []; let cur = '';
+  for (const ch of String(text)){
+    if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+    const test = cur + ch;
+    if (ctx.measureText(test).width > maxWidth && cur.length){
+      lines.push(cur);
+      cur = (ch === ' ') ? '' : ch;
+    } else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawPills(ctx, items, x, y, maxW, opts){
+  const H = opts.h || 54, fs = opts.fs || 27, padX = opts.padX || 22, gap = opts.gap || 12, lineGap = opts.lineGap || 12;
+  ctx.font = `800 ${fs}px ${CARD_FONT}`;
+  const rows = []; let row = [], w = 0;
+  for (const it of items){
+    const tw = Math.ceil(ctx.measureText(it.text).width) + padX * 2;
+    if (w + tw > maxW && row.length){ rows.push({row, w}); row = []; w = 0; }
+    row.push(Object.assign({}, it, {tw}));
+    w += tw + gap;
+  }
+  if (row.length) rows.push({row, w});
+  for (const rw of rows){
+    const rowW = rw.w - gap; let px = x + (maxW - rowW) / 2;
+    for (const it of rw.row){
+      rr(ctx, px, y, it.tw, H, H / 2);
+      ctx.fillStyle = it.bg; ctx.fill();
+      if (it.border){ ctx.strokeStyle = it.border; ctx.lineWidth = 3; ctx.stroke(); }
+      ctx.fillStyle = it.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `800 ${fs}px ${CARD_FONT}`;
+      ctx.fillText(it.text, px + it.tw / 2, y + H / 2 + 1);
+      px += it.tw + gap;
+    }
+    y += H + lineGap;
+  }
+  return y - lineGap;
+}
+
+function buildCardCanvas(){
+  const sr = state.result; if (!sr) return null;
+  const r = sr.r;
+  const owned = new Set(sr.owned), hasSel = sr.hasSel;
+  const W = 1080, HMAX = 3600, M = 72;
+  const c = document.createElement('canvas'); c.width = W; c.height = HMAX;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFF7EC'; ctx.fillRect(0, 0, W, HMAX);
+  ctx.textBaseline = 'middle';
+
+  // 상단 밴드
+  ctx.fillStyle = '#FFF1DC'; ctx.fillRect(0, 0, W, 140);
+  rr(ctx, M, 42, 272, 58, 29); ctx.fillStyle = '#E5452B'; ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = `800 30px ${CARD_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('🍳 냉파 룰렛', M + 24, 73);
+  ctx.fillStyle = '#6B5E52'; ctx.font = `700 24px ${CARD_FONT}`; ctx.textAlign = 'right';
+  ctx.fillText('5분 한 끼 · 첫선 출품작', W - M, 73);
+
+  let y = 140 + 52;
+  // 이모지 원
+  ctx.beginPath(); ctx.arc(W / 2, y + 72, 76, 0, TAU); ctx.fillStyle = '#FFE3B8'; ctx.fill();
+  ctx.strokeStyle = '#F0C98F'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.font = `80px ${CARD_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(r.emoji, W / 2, y + 80);
+  y += 170;
+  // 이름
+  let nameFs = 72;
+  ctx.font = `900 ${nameFs}px ${CARD_FONT}`;
+  while (ctx.measureText(r.name).width > W - 2 * M && nameFs > 44){ nameFs -= 2; ctx.font = `900 ${nameFs}px ${CARD_FONT}`; }
+  ctx.fillStyle = '#2B2520'; ctx.fillText(r.name, W / 2, y);
+  y += 56;
+  ctx.fillStyle = '#6B5E52'; ctx.font = `700 32px ${CARD_FONT}`;
+  ctx.fillText(r.blurb, W / 2, y);
+  y += 42;
+
+  const matchLabel = !hasSel ? `Lv.${r.level} 추천` : sr.tier === 'full' ? '재료 100% 일치' : sr.tier === 'one' ? '하나만 더 있으면' : sr.tier === 'level' ? `Lv.${r.level} 추천` : `가장 비슷한 메뉴 ${sr.match}%`;
+  const fullGood = hasSel && sr.tier === 'full';
+  const badges = [
+    {text: `⏱ ${r.min}분`, bg: '#FFFFFF', fg: '#2B2520', border: '#E6D2B8'},
+    {text: `🔥 Lv.${r.level} ${LEVELS[r.level].name}`, bg: '#FFFFFF', fg: '#2B2520', border: '#E6D2B8'},
+    {text: `🍽 ${r.cleanup}`, bg: '#FFFFFF', fg: '#2B2520', border: '#E6D2B8'},
+    {text: matchLabel, bg: fullGood ? '#E6F3EC' : '#FFF3D0', fg: fullGood ? '#1F6B4B' : '#7A5600', border: fullGood ? '#BFE3D0' : '#F0D08C'}
+  ];
+  y = drawPills(ctx, badges, M, y, W - 2 * M, {h: 54, fs: 27, padX: 22, gap: 12, lineGap: 12}) + 34;
+
+  // 아낀 배달비 박스
+  const boxH = 178;
+  rr(ctx, M, y, W - 2 * M, boxH, 32); ctx.fillStyle = '#FFD24A'; ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#5E4300'; ctx.font = `800 28px ${CARD_FONT}`;
+  ctx.fillText('이걸로 아낀 배달비', M + 34, y + 46);
+  ctx.fillStyle = '#2B2520'; ctx.font = `900 70px ${CARD_FONT}`; ctx.textAlign = 'right';
+  ctx.fillText(`${fmt(sr.saveAmt)}원`, W - M - 34, y + 62);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#6B5210'; ctx.font = `700 25px ${CARD_FONT}`;
+  ctx.fillText(`배달 1인 18,000원 − 집 재료 원가 약 ${fmt(r.cost)}원`, M + 34, y + 116);
+  let extraMatch = '';
+  if (hasSel && sr.tier === 'one') extraMatch = `‘${ingName(sr.missing[0])}’ 하나만 더 있으면 바로 가능해요. (일치 ${sr.match}%)`;
+  else if (hasSel && sr.tier === 'level') extraMatch = '고른 재료로 딱 맞는 메뉴가 적어 레벨 추천으로 골랐어요.';
+  else if (hasSel && sr.tier === 'similar') extraMatch = `빠진 재료: ${sr.missing.map(ingName).join(', ') || '없음'} · 일치 ${sr.match}%`;
+  else if (!hasSel) extraMatch = '재료를 안 골라서 레벨로만 골랐어요.';
+  ctx.fillStyle = '#7A5600'; ctx.font = `700 25px ${CARD_FONT}`;
+  ctx.fillText(extraMatch, M + 34, y + 152);
+  y += boxH + 46;
+
+  const heading = (txt, yy) => {
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2B2520'; ctx.font = `900 36px ${CARD_FONT}`;
+    ctx.fillText(txt, M, yy); return yy + 46;
+  };
+
+  // 사용 재료
+  y = heading('사용 재료', y);
+  const coreItems = r.core.map(id => owned.has(id)
+    ? {text: `✓ ${ingName(id)}`, bg: '#E6F3EC', fg: '#1F6B4B', border: '#BFE3D0'}
+    : {text: `✗ ${ingName(id)} · 없음`, bg: '#FDE7E1', fg: '#B5311C', border: '#F0B6AA'});
+  y = drawPills(ctx, coreItems, M, y, W - 2 * M, {h: 54, fs: 27, padX: 20, gap: 10, lineGap: 10}) + 22;
+  const optsOwned = [...new Set(r.opt)].filter(id => owned.has(id));
+  if (optsOwned.length){
+    ctx.fillStyle = '#6B5E52'; ctx.font = `700 25px ${CARD_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('있으면 좋은 재료: ' + optsOwned.map(ingName).join(', '), M, y + 14);
+    y += 46;
+  }
+  y += 16;
+
+  // 레시피
+  y = heading('초간단 레시피', y);
+  r.steps.forEach((s, i) => {
+    ctx.beginPath(); ctx.arc(M + 20, y + 24, 20, 0, TAU); ctx.fillStyle = '#2B2520'; ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = `900 24px ${CARD_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(i + 1), M + 20, y + 25);
+    ctx.fillStyle = '#2B2520'; ctx.font = `600 31px ${CARD_FONT}`; ctx.textAlign = 'left';
+    const lines = wrapLines(ctx, s, W - 2 * M - 72);
+    lines.forEach((ln, k) => ctx.fillText(ln, M + 58, y + 24 + k * 44));
+    y += lines.length * 44 + 16;
+  });
+  y += 12;
+
+  // 팁 박스
+  ctx.font = `700 31px ${CARD_FONT}`;
+  const tipLines = wrapLines(ctx, r.tip, W - 2 * M - 68);
+  const tipH = 64 + tipLines.length * 44 + 22;
+  rr(ctx, M, y, W - 2 * M, tipH, 26); ctx.fillStyle = '#FDE7E1'; ctx.fill();
+  ctx.strokeStyle = '#F0B6AA'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#B5311C'; ctx.font = `900 26px ${CARD_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('실패 방지 한 줄 팁', M + 32, y + 38);
+  ctx.fillStyle = '#2B2520'; ctx.font = `700 31px ${CARD_FONT}`;
+  tipLines.forEach((ln, k) => ctx.fillText(ln, M + 32, y + 86 + k * 44));
+  y += tipH + 26;
+
+  // 대체 재료
+  ctx.font = `600 28px ${CARD_FONT}`;
+  const subLines = wrapLines(ctx, r.sub, W - 2 * M - 68);
+  const subH = 60 + subLines.length * 40 + 20;
+  rr(ctx, M, y, W - 2 * M, subH, 24); ctx.fillStyle = '#FFFDF8'; ctx.fill();
+  ctx.strokeStyle = '#E6D2B8'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#6B5E52'; ctx.font = `900 24px ${CARD_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('대체 재료 팁', M + 32, y + 34);
+  ctx.fillStyle = '#4A4038'; ctx.font = `600 28px ${CARD_FONT}`;
+  subLines.forEach((ln, k) => ctx.fillText(ln, M + 32, y + 76 + k * 40));
+  y += subH + 38;
+
+  // 푸터
+  ctx.textAlign = 'center'; ctx.fillStyle = '#9A8B7B'; ctx.font = `700 23px ${CARD_FONT}`;
+  ctx.fillText('냉파 룰렛 — 냉장고 털어 5분 한 끼 · 로그인·서버 없이 바로 쓰는 웹 앱', W / 2, y + 10);
+  y += 46;
+
+  const H = Math.min(HMAX, Math.ceil(y + 36));
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  out.getContext('2d').drawImage(c, 0, 0);
+  return out;
+}
+
+function saveResultImage(){
+  const sr = state.result; if (!sr) return;
+  try {
+    const out = buildCardCanvas();
+    if (!out){ toast('이미지를 만들지 못했어요.'); return; }
+    out.toBlob(blob => {
+      if (!blob){ toast('이미지를 만들지 못했어요. 브라우저를 최신으로 유지해 주세요.'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `냉파룰렛_${sr.r.name.replace(/\s+/g, '')}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('결과 카드 이미지를 저장했어요 🖼');
+    }, 'image/png');
+  } catch (e) {
+    toast('이미지 저장에 실패했어요.');
+  }
+}
+
+/* ════════════════════════ 7. UI 렌더링 ════════════════════════ */
+function renderChips(){
+  const wrap = $('#chips');
+  wrap.innerHTML = '';
+  for (const cat of CATS){
+    const g = document.createElement('div'); g.className = 'ing-group';
+    const h = document.createElement('h3'); h.textContent = cat; g.appendChild(h);
+    const row = document.createElement('div'); row.className = 'chip-row';
+    for (const ing of INGREDIENTS.filter(i => i.cat === cat)){
+      const on = state.selected.has(ing.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (on ? ' on' : '');
+      b.dataset.id = ing.id;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = `<span class="e" aria-hidden="true">${ing.emoji}</span><span>${esc(ing.name)}</span>`;
+      b.addEventListener('click', () => toggleIng(ing.id));
+      row.appendChild(b);
+    }
+    g.appendChild(row); wrap.appendChild(g);
+  }
+  renderCustom();
+  updateSelSummary();
+}
+
+function renderCustom(){
+  const wrap = $('#customWrap');
+  if (!state.custom.length){ wrap.hidden = true; wrap.innerHTML = ''; return; }
+  wrap.hidden = false;
+  wrap.innerHTML = '<div class="ing-group"><h3>내 재료 (직접 추가)</h3><div class="chip-row" id="customRow"></div></div>';
+  const row = $('#customRow');
+  state.custom.forEach(c => {
+    const on = state.selected.has(c.id);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip custom' + (on ? ' on' : '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = `<span class="e" aria-hidden="true">🧺</span><span>${esc(c.name)}</span><span class="rm" role="button" aria-label="${esc(c.name)} 빼기" title="내 재료에서 지우기">×</span>`;
+    b.addEventListener('click', e => {
+      if (e.target && e.target.classList && e.target.classList.contains('rm')){ removeCustom(c.id); return; }
+      toggleIng(c.id);
+    });
+    row.appendChild(b);
+  });
+}
+
+function updateSelSummary(){
+  const chipIds = [...state.selected].filter(id => ING_MAP[id]);
+  const customOn = [...state.selected].filter(id => !ING_MAP[id]).length;
+  const el = $('#selSummary');
+  if (!chipIds.length && !customOn){ el.textContent = '고른 재료 없음 — 레벨만으로 추천해요'; return; }
+  el.innerHTML = `<b>${chipIds.length + customOn}개</b> 고른 재료` + (customOn ? ` (내 재료 ${customOn}개 포함)` : '');
+}
+
+function toggleIng(id){
+  if (state.spinning) return;
+  if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
+  renderChips();
+  recompute();
+}
+
+function addCustomFromInput(){
+  if (state.spinning) return;
+  const input = $('#customInput');
+  const raw = input.value.trim();
+  if (!raw) { input.focus(); return; }
+  const found = resolveIngredient(raw);
+  if (found){
+    state.selected.add(found.id);
+    input.value = '';
+    renderChips(); recompute();
+    toast(`‘${raw}’은 ${ingName(found.id)} 칩으로 골라뒀어요.`);
+    return;
+  }
+  const name = raw.slice(0, 16);
+  const n = norm(name);
+  if (state.custom.some(c => norm(c.name) === n)){
+    toast('이미 내 재료에 있어요.');
+    return;
+  }
+  const id = 'custom:' + n + ':' + Date.now().toString(36);
+  state.custom.push({id, name});
+  state.selected.add(id);
+  input.value = '';
+  renderChips(); recompute();
+  toast(`‘${name}’은 내 재료로 추가했어요. 레시피 계산은 기본 재료 칩 기준이에요.`);
+}
+
+function removeCustom(id){
+  if (state.spinning) return;
+  state.custom = state.custom.filter(c => c.id !== id);
+  state.selected.delete(id);
+  renderChips(); recompute();
+}
+
+function renderTools(){
+  const wrap = $('#toolChips');
+  wrap.innerHTML = '';
+  TOOLS.forEach(t => {
+    const on = state.tools.has(t.id);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip tool-chip' + (on ? ' on' : '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.dataset.tool = t.id;
+    b.innerHTML = `<span class="e" aria-hidden="true">${t.emoji}</span><span>${esc(t.name)}</span>`;
+    b.addEventListener('click', () => {
+      if (state.spinning) return;
+      if (state.tools.has(t.id)) state.tools.delete(t.id); else state.tools.add(t.id);
+      renderTools(); recompute();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function tierPill(it){
+  const r = it.r;
+  let cls = it.tier, small = '';
+  if (it.tier === 'full'){
+    small = it.hasSel ? '100%' : `Lv.${r.level}`;
+  } else if (it.tier === 'one'){
+    small = `${it.missing.map(ingName).join('·')} 추가`;
+  } else if (it.tier === 'level'){
+    return `<span class="cand t-similar"><i></i>${r.emoji} ${esc(r.name)} <small>Lv.${r.level} 추천</small></span>`;
+  } else {
+    small = `일치 ${it.match}%`;
+  }
+  return `<span class="cand t-${cls}"><i></i>${r.emoji} ${esc(r.name)} <small>${esc(small)}</small></span>`;
+}
+
+function renderCandList(){
+  const wrap = $('#candList');
+  wrap.innerHTML = state.candidates.map(tierPill).join('');
+}
+
+function renderPoolStatus(){
+  const n = state.candidates.length;
+  const full = state.candidates.filter(c => c.tier === 'full').length;
+  const one = state.candidates.filter(c => c.tier === 'one').length;
+  const sim = state.candidates.filter(c => c.tier === 'similar').length;
+  let html = '';
+  if (state.hasSel){
+    html = `룰렛에 올릴 후보 <b>${n}개</b> · 100% 일치 ${full} · 하나만 더 ${one} · 비슷한 메뉴 ${sim}`;
+  } else {
+    html = `재료를 안 골라서 Lv.${state.level} 추천 <b>${n}개</b>로 돌려요. 재료를 고르면 더 정확해져요.`;
+  }
+  if (state.notices && state.notices.length){
+    html += `<span class="note">${state.notices.map(esc).join(' ')}</span>`;
+  }
+  $('#poolStatus').innerHTML = html;
+}
+
+function renderSavings(){
+  $('#savedTotal').textContent = fmt(store.saved);
+  const meta = $('#savedMeta');
+  if (store.count > 0){
+    meta.textContent = `룰렛 ${store.count}판 · 배달 ${store.count}번 참은 셈 (한 판 평균 ${fmt(store.saved / store.count)}원)`;
+  } else {
+    meta.textContent = '아직 룰렛을 돌리지 않았어요. 첫 판을 돌려보세요.';
+  }
+  $('#resetSaved').hidden = store.count === 0 && store.saved === 0;
+}
+
+function renderSound(){
+  const b = $('#soundBtn');
+  b.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+  b.textContent = state.sound ? '🔔 소리 켜짐' : '🔇 소리 꺼짐';
+}
+
+function renderLevel(){
+  $$('.level-card').forEach(card => {
+    const on = Number(card.dataset.level) === state.level;
+    card.classList.toggle('on', on);
+    const input = card.querySelector('input');
+    if (input) input.checked = on;
+  });
+}
+
+function randomFill(){
+  if (state.spinning) return;
+  state.selected.clear();
+  const picked = new Set();
+  const staples = ['rice','egg','kimchi','ramen','bread','noodle','tofu','dumpling'];
+  shuffle(staples).slice(0, 1 + Math.floor(Math.random() * 2)).forEach(id => picked.add(id));
+  const others = INGREDIENTS.map(i => i.id).filter(id => !picked.has(id));
+  shuffle(others).slice(0, 3 + Math.floor(Math.random() * 3)).forEach(id => picked.add(id));
+  state.selected = picked;
+  renderChips(); recompute();
+  toast('냉장고를 채웠어요 🎲 마음에 안 드는 재료는 눌러서 빼세요.');
+}
+
+/* ════════════════════════ 8. 이벤트 & 초기화 ════════════════════════ */
+function init(){
+  loadStore();
+  renderChips();
+  renderTools();
+  renderLevel();
+  renderSound();
+  renderSavings();
+
+  $('#randomFill').addEventListener('click', randomFill);
+  $('#addCustom').addEventListener('click', addCustomFromInput);
+  $('#customInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); addCustomFromInput(); } });
+
+  $$('.level-card').forEach(card => {
+    const input = card.querySelector('input');
+    input.addEventListener('change', () => {
+      if (state.spinning) return;
+      if (input.checked){ state.level = Number(input.value); renderLevel(); recompute(); }
+    });
+  });
+
+  $('#soupToggle').addEventListener('click', () => {
+    if (state.spinning) return;
+    state.soupOnly = !state.soupOnly;
+    $('#soupToggle').setAttribute('aria-pressed', state.soupOnly ? 'true' : 'false');
+    recompute();
+  });
+
+  $$('.segmented button').forEach(b => {
+    b.addEventListener('click', () => {
+      if (state.spinning) return;
+      state.spicy = b.dataset.spicy;
+      $$('.segmented button').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      recompute();
+    });
+  });
+
+  $('#soundBtn').addEventListener('click', () => {
+    state.sound = !state.sound;
+    store.sound = state.sound; saveStore();
+    renderSound();
+    if (state.sound){ ensureAudio(); playTick(); toast('소리를 켰어요. 틱 소리와 당첨음이 납니다.'); }
+  });
+
+  $('#spinBtn').addEventListener('click', spin);
+
+  $('#resetSaved').addEventListener('click', () => {
+    if (!confirm('지금까지 쌓은 배달비 기록을 지울까요?')) return;
+    store.saved = 0; store.count = 0; saveStore(); renderSavings();
+    toast('누적 기록을 지웠어요.');
+  });
+
+  recompute();
+
+  if (window.ResizeObserver){
+    const ro = new ResizeObserver(() => { if (!state.spinning) drawWheel(); });
+    ro.observe($('#wheelStage'));
+  }
+  window.addEventListener('resize', () => { if (!state.spinning) drawWheel(); });
+
+  // 스핀 중에는 실수로 레벨 라디오가 바뀌지 않게 막는다
+  $$('.level-card input').forEach(inp => inp.addEventListener('click', e => { if (state.spinning) e.preventDefault(); }));
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+/* 검증·디버깅용 (화면에는 쓰이지 않음) */
+window.__naengpa = { RECIPES, INGREDIENTS, LEVELS, TOOLS, state, store, buildPool, recompute, spin, drawWheel, buildShareText, buildCardCanvas };
+
+})();
+</script>
+</body>
+</html>
